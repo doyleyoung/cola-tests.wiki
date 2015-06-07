@@ -1,4 +1,5 @@
 ![COLA Tests](http://bmsantos.github.io/cola-maven-plugin/img/cola-tests-logo.png)
+
 # What is COLA Tests?
 
 Simple but powerful BDD framework for JUnit tests.
@@ -17,9 +18,11 @@ Just add COLA Tests to your build environment and you are ready to fly!
 ## Why COLA and not RedBull?
 
 ‘cola’ - English, noun - Carbonated soft drink
+
 ‘cola’ - Portuguese, noun - Glue or adhesive
 
 # Contributors
 
 [Bruno Santos](https://github.com/bmsantos)
+
 [Daniel Beland](https://github.com/dcendents)
