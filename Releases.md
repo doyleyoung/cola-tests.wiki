@@ -3,8 +3,8 @@
 1. @ignore tag
 1. @skip tag
 1. REST reporting capability
-1. Regex group extraction (by @dcendents)
-1. AssertJ support (by @dcendents)
+1. Regex group extraction - by Daniel Beland
+1. AssertJ support - by Daniel Beland
 
 # Version 0.1.0
 
