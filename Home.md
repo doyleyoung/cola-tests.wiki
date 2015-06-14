@@ -13,7 +13,7 @@ Just add COLA Tests to your build environment and you are ready to fly!
 * [Maven plugin](https://github.com/bmsantos/cola-maven-plugin)
 * [Gradle plugin](https://github.com/bmsantos/cola-gradle-plugin)
 * [IDEA plugin](https://plugins.jetbrains.com/plugin/7700?pr=idea)
-* [Eclipse plugin](https://marketplace.eclipse.org/content/cola-tests-m2e-connector)
+* [Eclipse plugin](https://marketplace.eclipse.org/content/cola-tests-m2e-connector) - **Obsolete since version 0.3.0**
 
 ## Why COLA and not RedBull?
 
