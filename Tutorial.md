@@ -125,7 +125,7 @@ If everything is setup correctly, your test should execute just fine.
 
 ###3. Implement the test
 
-This is all pretty but the test does not yet test anything. So, the next step is to actually implement it. Spring JUnit tests are normally executed using a specialized JUnit Runner named **SpringJUnit4ClassRunner**. So, and if you are familiar with Spring testing framework, your test might end-up looking something like:
+This is all pretty but the test does not yet test anything. So, the next step is to actually implement it. Spring JUnit tests are normally executed using a specialized JUnit Runner named **SpringJUnit4ClassRunner**. So, and if you are familiar with Spring testing, your test might end-up looking something like:
 
 ```kotlin
 @RunWith(SpringJUnit4ClassRunner::class)
