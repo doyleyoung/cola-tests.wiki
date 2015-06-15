@@ -11,31 +11,6 @@ The only difference, and for a matter of personal preference, I'll be using Mave
 File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-spring/pom.xml)
 ```xml
 ...
-    <groupId>com.github.bmsantos</groupId>
-    <artifactId>kotlin-spring</artifactId>
-    <version>0.3.0</version>
-
-    <properties>
-        <cola.version>0.3.0</cola.version>
-        <kotlin.version>0.12.412</kotlin.version>
-        <spring.boot>1.2.4.RELEASE</spring.boot>
-    </properties>
-
-    <dependencies>
-...
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>1.7.2</version>
-        </dependency>
-
-        <!-- Test -->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.11</version>
-            <scope>test</scope>
-        </dependency>
         <dependency>
             <groupId>com.github.bmsantos</groupId>
             <artifactId>cola-tests</artifactId>
@@ -46,6 +21,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
     </dependencies>
 
     <build>
+        <!-- Keep Gherkin feature files close to test source files for easy access -->
         <testResources>
             <testResource>
                 <directory>src/test/resources</directory>
@@ -53,7 +29,6 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
                     <include>**/*</include>
                 </includes>
             </testResource>
-            <!-- Keep Gherkin feature files close to test source files for easy access -->
             <testResource>
                 <directory>src/test/java</directory>
                 <includes>
@@ -83,10 +58,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
                     </execution>
                 </executions>
             </plugin>
-        </plugins>
-    </build>
-</project>
-
+...
 ```
 
 ###1. Create the business features
