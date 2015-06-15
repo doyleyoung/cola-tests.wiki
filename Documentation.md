@@ -20,19 +20,6 @@ By default, Gherkin features can be defined in your JUnit POJO in a field named 
             + "Then the result will be 6";
 ...
 ```
-#### Kotin
-```kotlin
-...
-    private val stories: String = """
-        Feature: Introduce addition
-           Scenario: Should add two numbers
-           Given 2
-           And 4
-           When added together
-           Then the result will be 6
-   """
-...
-```
 
 ###2. The @Feature annotation
 
@@ -47,18 +34,19 @@ The @Feature annotation can be used to annotated gherkin features fields.
     @Feature
     private final String featureTwo = ...
 ```
-#### Kotin
-```kotlin
-...
-    @Feature
-    private val featureOne: String = ...
-
-    @Feature
-    private val featureTwo: String = ...
-...
-```
 
 ###3. The @Features annotation
+
+The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin have been specified.
+
+```java
+@Features({ "feature-one", "feature-two" })
+public class FeaturesTest {
+...
+}
+```
+
+Feature files can have an extension of ```.feature```, ```.stories```, ```.story``` or ```.gherkin```.
 
 ###4. Tags
 
