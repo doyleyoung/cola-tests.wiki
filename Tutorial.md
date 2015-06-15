@@ -114,7 +114,7 @@ The first thing you'll notice is the **@Features** annotation used to specify th
 
 Next, you'll notice the different steps annotations used to exercise the feature scenarios. In this case, these are the **@When** and **@Then** annotations.
 
-In addition, notice that the test class inherits from [BaseColaTest](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-spring/src/test/java/cola/ide/BaseColaTest.kt). This class includes a single JUnit @Test method that will not be executed. Its all reason to exist is to ***trick*** the IDE JUnit runner. Without it the IDE would not execute the class as a JUnit test. 
+In addition, notice that the test class inherits from [BaseColaTest](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-spring/src/test/java/cola/ide/BaseColaTest.kt). This class includes a single JUnit @Test method that will not be executed. Its reason to exist is to ***trick*** the IDE JUnit runner. Without it the IDE would not execute the class as a JUnit test. 
 
 If you're not using an IDE to execute the tests, then you do not require this class. 
 
