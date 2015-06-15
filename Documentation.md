@@ -2,7 +2,7 @@
 
 Gherkin is the language used to define user stories. Gherkin is a Business Readable, Domain Specific Language created especially for behavior descriptions. It’s perfectly usable for business analysts and product owners. At the same time it’s a perfect fit for developers. Tools like COLA Tests such as Cucumber, jBehave and Behat use Gherkin to aid in making sure that the application keeps behaving as designed.
 
-In COLA Tests user stories can be set by a variety of different ways.
+In COLA Tests user stories can be set in a few different ways.
 
 ###1. The **stories** field
 
