@@ -63,7 +63,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
 
 ###1. Create the business feature
 
-Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, it's main use is test and ensure that customer requirements are satisfied.
+Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, its main use is to test and ensure that customer requirements are satisfied.
 
 With this in mind, the first step is then to find out the business features of the application. If you're used to Spring you will quickly notice that there is only one Controller (the GreetingController) with a single REST endpoint at "/greeting". The handling method accepts a name parameter and returns a hello greeting with this name or, if not present in the request, it will default to "hello world".
 
