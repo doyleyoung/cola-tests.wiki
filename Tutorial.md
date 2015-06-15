@@ -61,7 +61,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
 ...
 ```
 
-###1. Create the business features
+###1. Create the business feature
 
 Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, it's main use is to ensure that customer requirements are satisfied.
 
