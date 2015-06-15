@@ -168,7 +168,7 @@ At this point you should proceed with the actual implementation of the GreetingC
 
 Once implemented, you should be able to successfully execute and pass the test.
 
-#4. Simplify test
+#4. Reuse step handlers
 
 COLA Tests can have step parameters injected into the step handling method. This can be done in different ways, but in this case we will use the **@Assigned** annotation and reduce the need for two different **@Then** steps.
 
