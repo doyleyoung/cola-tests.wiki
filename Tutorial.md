@@ -2,11 +2,11 @@
 
 ## Kotlin Spring Boot Example
 
-For this tutorial will be adding business scenarios to the [Kotlin RESTful Web Service with Spring Tutorial ](http://kotlinlang.org/docs/tutorials/spring-boot-restful.html)
+In this tutorial we will be adding business scenarios to the [Kotlin RESTful Web Service with Spring Tutorial ](http://kotlinlang.org/docs/tutorials/spring-boot-restful.html)
 
 The sample project is available on [GitHub](https://github.com/bmsantos/cola-examples/tree/master/kotlin/kotlin-spring)
 
-The only difference, and for a matter of personal preference, I'll be using Maven instead of Gradle for project setup.
+The only difference, and simply a matter of personal preference, I'll be using Maven instead of Gradle for project setup.
 
 File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-spring/pom.xml)
 ```xml
@@ -63,7 +63,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
 
 ###1. Create the business feature
 
-Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, it's main use is to ensure that customer requirements are satisfied.
+Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, it's main use is test and ensure that customer requirements are satisfied.
 
 With this in mind, the first step is then to find out the business features of the application. If you're used to Spring you will quickly notice that there is only one Controller (the GreetingController) with a single REST endpoint at "/greeting". The handling method accepts a name parameter and returns a hello greeting with this name or, if not present in the request, it will default to "hello world".
 
