@@ -34,7 +34,7 @@ By default, Gherkin features can be defined in your JUnit POJO in a field named 
 ...
 ```
 
-### The @Feature annotation
+###2. The @Feature annotation
 
 The @Feature annotation can be used to annotated gherkin features fields.
 
@@ -58,17 +58,17 @@ The @Feature annotation can be used to annotated gherkin features fields.
 ...
 ```
 
-## @Features
+###3. The @Features annotation
 
-## Tags
+###4. Tags
 
-### @ignore
+#### @ignore
 
-### @skip
+#### @skip
 
-## Comments
+###5. Comments
 
-### Reporting
+###6. Reporting
 
 # Creating test steps
 
