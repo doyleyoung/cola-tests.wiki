@@ -120,3 +120,62 @@ If you're not using an IDE to execute the tests, then you do not require this cl
 
 This class method, package and class name are the defaults used by COLA Tests. If you'd rather use a different package, class name and/or method name, then extra configuration is required for the build plugin (maven or gradle) as well as for the IDEA plugin.
 
+If everything is setup correctly, your test should execute just fine.
+
+###3. Implement the test
+
+This is all pretty but the test does not yet test anything. So, the next step is to actually implement it. Spring JUnit tests are normally executed using a specialized JUnit Runner named **SpringJUnit4ClassRunner**. So, and if you are familiar with Spring testing framework, your test might end-up looking something like:
+
+```kotlin
+@RunWith(SpringJUnit4ClassRunner::class)
+@SpringApplicationConfiguration(classes = arrayOf(MockServletContext::class))
+@WebAppConfiguration
+@Features("greeting-controller")
+public class GreetingControllerTest : BaseColaTest() {
+
+    private var mvc:MockMvc? = null
+    private var result:ResultActions? = null
+
+    @Before
+    public fun init() {
+        mvc = standaloneSetup(GreetingController()).build()
+    }
+
+    @When("a greeting request is submitted")
+    public fun submitGreeting() {
+        result = mvc?.perform(get("/greeting"))
+    }
+
+    @When("a personalized greeting request is submitted")
+    public fun submitPersonalizedGreeting() {
+        result = mvc?.perform(get("/greeting?name=Einstein"))
+    }
+
+    @Then("it will display Hello, World")
+    public fun verifyGreeting() {
+        result?.andExpect(content().string(containsString("Hello, World")))
+    }
+
+    @Then("it will display Hello, Einstein")
+    public fun verifyPersonalizedGreeting() {
+        result?.andExpect(content().string(containsString("Hello, Einstein")))
+    }
+}
+```
+
+At this point you should proceed with the actual implementation of the GreetingController and Greeting data object as defined in the [Kotlin RESTful Web Service with Spring Tutorial ](http://kotlinlang.org/docs/tutorials/spring-boot-restful.html).
+
+Once implemented, you should be able to successfully execute and pass the test.
+
+#4. Simplify test
+
+COLA Tests can have step parameters injected into the step handling method. This can be done in different ways, but for this case we will use the **@Assigned** annotation and reduce the need to two different **@Then** steps.
+
+```kotlin
+...
+    @Then("it will display <greeting>")
+    public fun verifyGreeting(@Assigned("greeting") greeting:String) {
+        result?.andExpect(content().string(containsString(greeting)))
+    }
+...
+```
