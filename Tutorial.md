@@ -1,5 +1,3 @@
-# Tutorial
-
 ## Kotlin Spring Boot Example
 
 In this tutorial we will be adding business scenarios to the [Kotlin RESTful Web Service with Spring Tutorial ](http://kotlinlang.org/docs/tutorials/spring-boot-restful.html)
