@@ -49,7 +49,7 @@ public class FeaturesTest {
 
 Feature files can have an extension of ```.feature```, ```.stories```, ```.story``` or ```.gherkin``` and must be placed in the same package as the COLA Test JUnit class handling it.
 
-# Creating test steps
+# Creating test steps with @Given @When @Then
 
 Here's a full scenario example containing the possible keywords:
 
