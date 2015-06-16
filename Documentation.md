@@ -97,6 +97,8 @@ public void thenVerifyYetAnotherResult() {
 }
 ```
 
+Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a Given step, it will use the @Given annotation. If placed after a Then step, it will use the @Then annotation. All ```But``` steps have to use the @Then keyword.
+
 # Tags
 
 #### @ignore
