@@ -1,6 +1,6 @@
 # Defining stories
 
-Gherkin is the language used to define user stories. Gherkin is a Business Readable, Domain Specific Language created especially for behavior descriptions. It’s perfectly usable for business analysts and product owners. At the same time it’s a perfect fit for developers. Tools like COLA Tests such as Cucumber, jBehave and Behat use Gherkin to aid in making sure that the application keeps behaving as designed.
+Gherkin is the language used to define user stories. Gherkin is a Business Readable, Domain Specific Language created especially for behavior descriptions. It’s perfectly usable for business analysts and product owners. At the same time it’s a perfect fit for developers. Tools like COLA Tests such as [Cucumber](https://cucumber.io/), [jBehave](http://jbehave.org/) and [Behat](http://docs.behat.org/en/v2.5/) use Gherkin to aid in making sure that the application keeps behaving as designed.
 
 In COLA Tests user stories can be set in a few different ways.
 
@@ -33,6 +33,7 @@ The @Feature annotation can be used to annotated gherkin features fields.
 
     @Feature
     private final String featureTwo = ...
+...
 ```
 
 ###3. The @Features annotation
@@ -48,6 +49,54 @@ public class FeaturesTest {
 
 Feature files can have an extension of ```.feature```, ```.stories```, ```.story``` or ```.gherkin``` and must be placed in the same package as the COLA Test JUnit class handling it.
 
+# Creating test steps
+
+Here's a full scenario example containing the possible keywords:
+
+```gherkin
+Scenario: Should verify something
+Given a initial state
+And another initial state
+When something happens
+Then verify result
+And verify another result
+But verify yet another result
+```
+
+And when converted to a COLA Test could look something like this:
+
+```java
+@Given("a initial state")
+public void givenAInitialState() {
+...
+}
+
+@Given("another initial state")
+public void givenAnotherInitialState() {
+...
+}
+
+@When("something happens")
+public void whenSomethingHappens() {
+...
+}
+
+@Then("verify result")
+public void thenVerifyResult() {
+...
+}
+
+@Then("verify another result")
+public void thenVerifyAnotherResult() {
+...
+}
+
+@Then("verify yet another result")
+public void thenVerifyYetAnotherResult() {
+...
+}
+```
+
 # Tags
 
 #### @ignore
@@ -57,14 +106,6 @@ Feature files can have an extension of ```.feature```, ```.stories```, ```.story
 ###5. Comments
 
 ###6. Reporting
-
-# Creating test steps
-
-## @Given
-
-## @When
-
-## @Then
 
 # Projections
 
