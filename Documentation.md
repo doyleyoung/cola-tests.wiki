@@ -101,6 +101,41 @@ public void thenVerifyYetAnotherResult() {
 
 Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a ```Given``` step, it will use the **@Given** annotation. If placed after a ```Then``` step, it will use the **@Then** annotation. All ```But``` steps have to use the **@Then** keyword.
 
+# Named parameters
+
+Named parameters can be captured from the scenario steps and injected into the handling method using the **@Assigned** annotation. This is particularly useful in cases where the same handling step method can be reused in different scenarios.
+
+For example, in the following scenario the methods can be injected with the respective numbers used in the scenario.
+
+```gherkin
+Scenario Outline: Should calculate leftover cucumbers
+Given there are 50 cucumbers
+When I eat 20 cucumbers
+Then I should have 30 cucumbers
+```
+
+And the COLA Test step handlers methods could look something like:
+
+**Java**
+```java
+...
+    @Given("there are <start> cucumbers")
+    public void given(@Assigned("start") final String start) {
+        ...
+    }
+
+    @When("I eat <eaten> cucumbers")
+    public void when(@Assigned("eaten") final Integer eaten) {
+        ...
+    }
+
+    @Then("I should have <left> cucumbers")
+    public void then(@Assigned("left") final Long left) {
+        ...
+    }
+...
+```
+
 # Tags
 
 #### @ignore
@@ -118,7 +153,3 @@ Notice that all ```And``` are converted to their previous step keyword when conv
 # Regex Steps
 
 ## @Group
-
-# Named parameters
-
-## @Assigned
