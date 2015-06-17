@@ -326,4 +326,23 @@ Scenario: Should have comment
 Given ...
 ```
 
-####1. Reporting
+# REST Reporting
+
+In some cases you might want to report the result of your test straight to a issue tracker, logger or any other sort of REST endpoint in order to update the state of the issue or just as a simple notification.
+
+COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpose.
+
+###1. Include reports plugin dependency
+
+```xml
+    <dependency>
+        <groupId>com.github.bmsantos</groupId>
+        <artifactId>cola-tests-reports</artifactId>
+        <version>0.3.0</version>
+        <scope>test</scope>
+    </dependency>
+```
+
+###2. Configure properties file
+
+###3. Introduce it in your Gherkin stories
