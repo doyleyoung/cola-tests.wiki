@@ -167,6 +167,25 @@ Could both be handled by the same method by means of a matching regular expressi
 
 ###2. Group extraction
 
+Regular expressions groups can also be extracted from the scenario steps and injected in the handling method by means of the **@Group** annotation.
+
+In the following scenario step:
+```gherkin
+...
+Given 50 beers per 5 developers
+...
+```
+
+The values could be extracted and injected in the handling step method:
+**Java**
+```java
+    @Given("(\\d+) beers per (\\d+) developers")
+    public void given(@Group(1) final Integer beers, @Group(2) final Integer developers) {
+        ...
+    }
+```
+
+
 # Tags
 
 #### @ignore
