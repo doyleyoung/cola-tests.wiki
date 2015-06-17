@@ -6,7 +6,7 @@ In COLA Tests user stories can be set in a few different ways.
 
 ###1. The **stories** field
 
-By default, Gherkin features can be defined in your JUnit POJO in a field named **"stories"**.
+By default, [Gherkin features](https://github.com/cucumber/cucumber/wiki/Feature-Introduction) can be defined in your JUnit POJO in a field named **"stories"**.
 
 **Java**
 ```java
