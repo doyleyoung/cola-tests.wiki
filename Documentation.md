@@ -138,6 +138,35 @@ And the COLA Test step handlers methods could look something like:
 ...
 ```
 
+# Regular expressions
+
+###1. Step matching
+
+COLA Tests step annotations can include regular expressions in order to match against one or more scenario steps.
+
+For example, the following steps:
+
+```gherkin
+...
+Given a beer
+And a pop
+...
+```
+
+Could both be handled by the same method by means of a matching regular expression:
+
+**Java**
+```java
+...
+    @Given("a (beer|pop)")
+    public void givenADrink() {
+        ...
+    }
+...
+```
+
+###2. Group extraction
+
 # Tags
 
 #### @ignore
@@ -151,7 +180,3 @@ And the COLA Test step handlers methods could look something like:
 # Projections
 
 ## @Projection
-
-# Regex Steps
-
-## @Group
