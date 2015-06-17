@@ -229,10 +229,91 @@ Could be handled by the following COLA Test step handling methods:
 
 # Tags
 
-#### @ignore
+Tags can be added to either Gherkin **Features** or **Scenarios**. Currently only the tags **@skip** and **@ignore** are processed and handled by COLA Tests. Users can also add tags for easy file grepping or for future execution filter/selection.
 
-#### @skip
+####1. Skipping features or scenarios
 
-###5. Comments
+Skipped features or scenarios will not be injected in the JUnit POJO and therefore no output or notification will be available in the logs.
 
-###6. Reporting
+The following Gherkin feature will be skipped by COLA Tests:
+
+**Java**
+```java
+...
+    @Feature
+    private final String skipFeature =
+    "@skip\n"
+        + "Feature: Skip Feature\n"
+        + "Scenario: Should skip feature\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then not executed";
+...
+```
+
+And in the following Gherkin feature, only the first scenario will be executed:
+
+**Java**
+```java
+...
+    @Feature
+    private final String skipScenario =
+    "Feature: Skip Feature wihtout scenarios\n"
+        + "Scenario: Should execute\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then it was executed\n"
+        + "\n"
+        + "@skip\n"
+        + "Scenario: Should be skipped\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then not executed";
+...
+```
+
+####2. Ignoring features or scenarios
+
+Ignored features or scenarios will have test methods injected only so that a ignore notification can be logged for user information.
+
+The following Gherkin feature will be ignored by COLA Tests:
+
+**Java**
+```java
+...
+    @Feature
+    private final String ignoreFeature =
+    "@ignore\n"
+        + "Feature: Ignore Feature\n"
+        + "Scenario: Should ignore feature\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then a ignored notification will be logged";
+...
+```
+
+And in the following Gherkin feature, the first scenario will be executed and the second will log a test ignored notification:
+
+**Java**
+```java
+...
+    @Feature
+    private final String ignoreScenario =
+    "Feature: Skip scenario\n"
+        + "Scenario: Should execute\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then it was executed\n"
+        + "\n"
+        + "@ignore\n"
+        + "Scenario: Should be ignored\n"
+        + "Given A\n"
+        + "When B\n"
+        + "Then a notification will be logged";
+...
+```
+
+
+# Comments
+
+####1. Reporting
