@@ -190,12 +190,41 @@ The values could be extracted and injected in the handling step method:
 
 # Projections
 
-Projections are COLA Tests way of handling [Gherkin Scenario Outlines](https://github.com/cucumber/cucumber/wiki/Scenario-Outlines) examples.
+Projections are COLA Tests way of handling [Gherkin Scenario Outlines](https://github.com/cucumber/cucumber/wiki/Scenario-Outlines) examples. Example data can be injected in COLA Test annotated step methods by means of the **@Projection** annotation.
 
+For example, the following scenario outline:
+```gherkin
+Scenario Outline: Should parse examples
+Given there are <start> cucumbers
+When I eat <eat> cucumbers
+Then I should have <left> cucumbers
+        
+Examples:
+ | start | eat | left |
+ | 12    | 5   | 7    |
+ | 20    | 5   | 15   |
+```
 
+Could be handled by the following COLA Test step handling methods:
 
-## @Projection
+**Java**
+```java
+...
+    @Given("there are <start> cucumbers")
+    public void given(@Projection("start") final String start) {
+        ...
+    }
 
+    @When("I eat <eat> cucumbers")
+    public void when(@Projection("eat") final Integer eat) {
+        ...
+    }
+
+    @Then("I should have <left> cucumbers")
+    public void then(@Projection("left") final Long left) {
+        ...
+    }
+```
 
 # Tags
 
