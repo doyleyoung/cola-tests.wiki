@@ -40,6 +40,7 @@ The @Feature annotation can be used to annotated gherkin features fields.
 
 The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin have been specified.
 
+**Java**
 ```java
 @Features({ "feature-one", "feature-two" })
 public class FeaturesTest {
