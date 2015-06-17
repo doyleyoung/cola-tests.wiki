@@ -345,4 +345,23 @@ COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpo
 
 ###2. Configure properties file
 
+The following is an example setup for COLA Tests reports properties file:
+
+Classpath file: /cola-test-report.properties
+```properties
+# The target URL
+cola.tests.report.url=http://localhost:7919/rest/to/${type}
+
+# HTTP Method: get/post/put
+cola.tests.report.method=post
+
+# Codes
+cola.tests.report.code.fail=Fail
+cola.tests.report.code.pass=Pass
+
+# Template
+cola.tests.report.body.template={ "type":"${type}", "state":"${state}", "error":"${error}" }
+cola.tests.report.body.content-type=application/json
+```
+
 ###3. Introduce it in your Gherkin stories
