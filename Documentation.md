@@ -8,7 +8,7 @@ In COLA Tests user stories can be set in a few different ways.
 
 By default, Gherkin features can be defined in your JUnit POJO in a field named **"stories"**.
 
-#### Java
+**Java**
 ```java
 ...
     private final String stories =
@@ -25,7 +25,7 @@ By default, Gherkin features can be defined in your JUnit POJO in a field named 
 
 The @Feature annotation can be used to annotated gherkin features fields.
 
-#### Java
+**Java**
 ```java
 ...
     @Feature
@@ -67,6 +67,7 @@ But verify yet another result
 
 And when converted to a COLA Test could look something like this:
 
+**Java**
 ```java
 @Given("a initial state")
 public void givenAInitialState() {
