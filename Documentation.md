@@ -231,7 +231,7 @@ Could be handled by the following COLA Test step handling methods:
 
 Tags can be added to either Gherkin **Features** or **Scenarios**. Currently only the tags **@skip** and **@ignore** are processed and handled by COLA Tests. Users can also add tags for easy file grepping or for future execution filter/selection.
 
-####1. Skipping features or scenarios
+###1. Skipping features or scenarios
 
 Skipped features or scenarios will not be injected in the JUnit POJO and therefore no output or notification will be available in the logs.
 
@@ -272,7 +272,7 @@ And in the following Gherkin feature, only the first scenario will be executed:
 ...
 ```
 
-####2. Ignoring features or scenarios
+###2. Ignoring features or scenarios
 
 Ignored features or scenarios will have test methods injected only so that a ignore notification can be logged for user information.
 
@@ -313,7 +313,16 @@ And in the following Gherkin feature, the first scenario will be executed and th
 ...
 ```
 
-
 # Comments
+
+Comments are any lines starting with **#** followed by some text.
+
+```gherkin
+# This is a feature comment
+Feature: Allow comments
+  # This is a scenario comment
+  Scenario: Should have comment
+  Given ...
+```
 
 ####1. Reporting
