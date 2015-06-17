@@ -320,9 +320,10 @@ Comments are any lines starting with **#** followed by some text.
 ```gherkin
 # This is a feature comment
 Feature: Allow comments
-  # This is a scenario comment
-  Scenario: Should have comment
-  Given ...
+
+# This is a scenario comment
+Scenario: Should have comment
+Given ...
 ```
 
 ####1. Reporting
