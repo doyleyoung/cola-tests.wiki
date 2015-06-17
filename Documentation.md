@@ -224,6 +224,7 @@ Could be handled by the following COLA Test step handling methods:
     public void then(@Projection("left") final Long left) {
         ...
     }
+...
 ```
 
 # Tags
