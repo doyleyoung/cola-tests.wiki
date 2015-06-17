@@ -188,6 +188,14 @@ The values could be extracted and injected in the handling step method:
 ...
 ```
 
+# Projections
+
+Projections are COLA Tests way of handling [Gherkin Scenario Outlines](https://github.com/cucumber/cucumber/wiki/Scenario-Outlines) examples.
+
+
+
+## @Projection
+
 
 # Tags
 
@@ -198,7 +206,3 @@ The values could be extracted and injected in the handling step method:
 ###5. Comments
 
 ###6. Reporting
-
-# Projections
-
-## @Projection
