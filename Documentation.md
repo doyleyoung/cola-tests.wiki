@@ -402,3 +402,13 @@ And from the above Feature example we have that the default plugin is named ```r
 Users are encouraged to create their own report plugins.
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ReportColaTest.java).
+
+# IDE Enabling defaults
+
+IDE JUnit 4 tests runners look into the JUnit POJO in order to find out if there's an annotated @Test method. If there's one, the IDE will allow the class to be executed. Because COLA Tests are injected, the IDE never detects that the POJO is to be executed as a JUnit test.
+
+To get around this limitation, COLA Tests look for the existence of an abstract class ```cola.ide.BaseColaTest``` with a JUnit annotated @Test method named ```iWillBeRemoved``` that its inherited by all other tests.
+
+The annotated method used to trigger the IDE is removed from the class and never executed.
+
+These defaults can be overwritten in COLA Tests Maven Plugin, Gradle Plugin and IDEA Plugin.
