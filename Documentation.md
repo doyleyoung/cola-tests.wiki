@@ -38,7 +38,7 @@ The @Feature annotation can be used to annotated gherkin features fields.
 
 ###3. The @Features annotation
 
-The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin have been specified.
+The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin scenarios have been specified.
 
 **Java**
 ```java
@@ -54,7 +54,7 @@ Feature files can have an extension of ```.feature```, ```.stories```, ```.story
 
 Test steps are mapped to Java methods by means of the **@Given**, **@When** and **@Then** annotations.
 
-Here's a full scenario example containing the possible keywords:
+Here's a full scenario example containing all the possible keywords:
 
 ```gherkin
 Scenario: Should verify something
@@ -70,47 +70,49 @@ And when converted to a COLA Test could look something like this:
 
 **Java**
 ```java
-@Given("a initial state")
-public void givenAInitialState() {
 ...
-}
+    @Given("a initial state")
+    public void givenAInitialState() {
+        ...
+    }
 
-@Given("another initial state")
-public void givenAnotherInitialState() {
-...
-}
+    @Given("another initial state")
+    public void givenAnotherInitialState() {
+        ...
+    }
 
-@When("something happens")
-public void whenSomethingHappens() {
-...
-}
+    @When("something happens")
+    public void whenSomethingHappens() {
+        ...
+    }
 
-@Then("verify result")
-public void thenVerifyResult() {
-...
-}
+    @Then("verify result")
+    public void thenVerifyResult() {
+        ...
+    }
 
-@Then("verify another result")
-public void thenVerifyAnotherResult() {
-...
-}
+    @Then("verify another result")
+    public void thenVerifyAnotherResult() {
+        ...
+    }
 
-@Then("verify yet another result")
-public void thenVerifyYetAnotherResult() {
+    @Then("verify yet another result")
+    public void thenVerifyYetAnotherResult() {
+        ...
+    }
 ...
-}
 ```
 
 Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a ```Given``` step, it will use the **@Given** annotation. If placed after a ```Then``` step, it will use the **@Then** annotation. All ```But``` steps have to use the **@Then** keyword.
 
 # Named parameters
 
-Named parameters can be captured from the scenario steps and injected into the handling method using the **@Assigned** annotation. This is particularly useful in cases where the same handling step method can be reused in different scenarios.
+Named parameters can be captured from the scenario steps and injected into the handling method using the **@Assigned** annotation. This is particularly useful because the same handling step method is shared to handle different scenarios steps.
 
-For example, in the following scenario the methods can be injected with the respective numbers used in the scenario.
+In the following scenario the methods can be injected with the respective numbers used in the scenario.
 
 ```gherkin
-Scenario Outline: Should calculate leftover cucumbers
+Scenario: Should calculate leftover cucumbers
 Given there are 50 cucumbers
 When I eat 20 cucumbers
 Then I should have 30 cucumbers
@@ -311,7 +313,7 @@ Given ...
 
 # REST Reporting
 
-In some cases you might want to report the result of your test straight to an issue/feature tracker such as GitHub, GitLab, JetBrains You Track, Atlassian JIRA or any other issue/feature tracker with an available REST API. Another option might be to simply log it to a REST based logger such as GrayLog2 or Splunk as a simple notification.
+In some cases you might want to report the result of your test straight to an issue/feature tracker such as GitHub, GitLab, JetBrains You Track, Atlassian JIRA or any other issue/feature tracker with an available REST API. Another option might be to simply log the result to a REST based logger such as GrayLog2 or Splunk.
 
 COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpose.
 
@@ -376,6 +378,6 @@ The notation follows the following convention:
 
 ```#[Report Plugin Name]> key1:value1 ... keyN:valueN```
 
-And, from the above Feature example, we have that the default plugin is named ```report``` and passes the custom key ```type```to the report plugin that to be used in the URL or Body template substitution.
+And from the above Feature example we have that the default plugin is named ```report``` and passes the custom key ```type``` to the report plugin so that it can be used in the URL and/or body template.
 
 Users are encouraged to create their own report plugins.
