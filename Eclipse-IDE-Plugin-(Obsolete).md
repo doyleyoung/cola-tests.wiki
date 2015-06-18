@@ -1,5 +1,3 @@
-# Eclipse IDE Plugin (Obsolete)
-
 ![](https://github.com/bmsantos/cola-maven-plugin/blob/gh-pages/img/eclipse.png)
 
 **The m2e Connector plugin for Eclipse is no longer required since its lifecycle has been included in cola-maven-plugin since version 0.3.0**
