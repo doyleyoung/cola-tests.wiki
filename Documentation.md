@@ -21,6 +21,8 @@ By default, [Gherkin features](https://github.com/cucumber/cucumber/wiki/Feature
 ...
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ColaTest.java).
+
 ###2. The @Feature annotation
 
 The @Feature annotation can be used to annotated gherkin features fields.
@@ -36,6 +38,9 @@ The @Feature annotation can be used to annotated gherkin features fields.
 ...
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/FieldAnnotatedColaTest.java).
+
+
 ###3. The @Features annotation
 
 The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin scenarios have been specified.
@@ -49,6 +54,8 @@ public class FeaturesTest {
 ```
 
 Feature files can have an extension of ```.feature```, ```.stories```, ```.story``` or ```.gherkin``` and must be placed in the same package as the COLA Test JUnit class handling it.
+
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ClassColaTest.java).
 
 # Creating test steps
 
@@ -140,6 +147,8 @@ And the COLA Test step handlers methods could look something like:
 ...
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/AssignedColaTest.java).
+
 # Regular expressions
 
 ###1. Step matching
@@ -167,6 +176,8 @@ Could both be handled by the same method by means of a matching regular expressi
 ...
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/RegexColaTest.java).
+
 ###2. Group extraction
 
 Regular expressions groups can also be extracted from the scenario steps and injected in the handling method by means of the **@Group** annotation.
@@ -189,6 +200,8 @@ The values could be extracted and injected in the handling step method:
     }
 ...
 ```
+
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/RegexGroupColaTest.java).
 
 # Projections
 
@@ -229,6 +242,8 @@ Could be handled by the following COLA Test step handling methods:
 ...
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ExamplesColaTest.java).
+
 # Tags
 
 Tags can be added to either Gherkin **Features** or **Scenarios**. Currently only the tags **@skip** and **@ignore** are processed and handled by COLA Tests. Users can also add tags for easy file grepping or for future execution filter/selection.
@@ -266,6 +281,8 @@ When B
 Then not executed
 ```
 
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/SkipColaTest.java).
+
 ###2. Ignoring features or scenarios
 
 Ignored features or scenarios will have test methods injected only so that a ignore notification can be logged for user information.
@@ -297,6 +314,8 @@ Given A
 When B
 Then a notification will be logged
 ```
+
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/IgnoreColaTest.java).
 
 # Comments
 
@@ -381,3 +400,5 @@ The notation follows the following convention:
 And from the above Feature example we have that the default plugin is named ```report``` and passes the custom key ```type``` to the report plugin so that it can be used in the URL and/or body template.
 
 Users are encouraged to create their own report plugins.
+
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ReportColaTest.java).
