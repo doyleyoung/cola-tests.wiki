@@ -413,4 +413,4 @@ The annotated method used to trigger the IDE is removed from the class and never
 
 These defaults can be overwritten in COLA Tests Maven Plugin, Gradle Plugin and IDEA Plugin.
 
-The [Spring COLA Tests](https://github.com/bmsantos/spring-cola-tests/tree/master/src/test/java) example project use the default in order to minimize required configuration.
+The [Spring COLA Tests](https://github.com/bmsantos/spring-cola-tests/tree/master/src/test/java) example project uses the defaults in order to minimize configuration.
