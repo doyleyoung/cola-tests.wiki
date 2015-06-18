@@ -376,6 +376,6 @@ The notation follows the following convention:
 
 ```#[Report Plugin Name]> key1:value1 ... keyN:valueN```
 
-And, from the above Feature example, we have that the default plugin is named ```report``` and passes a custom key to the report plugin that can be used in the URL or Body template.
+And, from the above Feature example, we have that the default plugin is named ```report``` and passes the custom key ```type```to the report plugin that to be used in the URL or Body template substitution.
 
 Users are encouraged to create their own report plugins.
