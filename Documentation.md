@@ -237,39 +237,31 @@ Skipped features or scenarios will not be injected in the JUnit POJO and therefo
 
 The following Gherkin feature will be skipped by COLA Tests:
 
-**Java**
 ```java
-...
-    @Feature
-    private final String skipFeature =
-    "@skip\n"
-        + "Feature: Skip Feature\n"
-        + "Scenario: Should skip feature\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then not executed";
-...
+@skip
+Feature: Skip Feature
+
+Scenario: Should skip feature
+Given A
+When B
+Then not executed
 ```
 
 And in the following Gherkin feature, only the first scenario will be executed:
 
-**Java**
-```java
-...
-    @Feature
-    private final String skipScenario =
-    "Feature: Skip Feature wihtout scenarios\n"
-        + "Scenario: Should execute\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then it was executed\n"
-        + "\n"
-        + "@skip\n"
-        + "Scenario: Should be skipped\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then not executed";
-...
+```gherkin
+Feature: Skip Feature without scenarios
+
+Scenario: Should execute
+Given A
+When B
+Then it was executed
+
+@skip
+Scenario: Should be skipped
+Given A
+When B
+Then not executed
 ```
 
 ###2. Ignoring features or scenarios
@@ -278,39 +270,30 @@ Ignored features or scenarios will have test methods injected only so that a ign
 
 The following Gherkin feature will be ignored by COLA Tests:
 
-**Java**
-```java
-...
-    @Feature
-    private final String ignoreFeature =
-    "@ignore\n"
-        + "Feature: Ignore Feature\n"
-        + "Scenario: Should ignore feature\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then a ignored notification will be logged";
-...
+```gherkin
+@ignore
+Feature: Ignore Feature
+Scenario: Should ignore feature
+Given A
+When B
+Then a ignored notification will be logged
 ```
 
 And in the following Gherkin feature, the first scenario will be executed and the second will log a test ignored notification:
 
-**Java**
-```java
-...
-    @Feature
-    private final String ignoreScenario =
-    "Feature: Skip scenario\n"
-        + "Scenario: Should execute\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then it was executed\n"
-        + "\n"
-        + "@ignore\n"
-        + "Scenario: Should be ignored\n"
-        + "Given A\n"
-        + "When B\n"
-        + "Then a notification will be logged";
-...
+```gherkin
+Feature: Skip scenario
+
+Scenario: Should execute
+Given A
+When B
+Then it was executed
+
+@ignore
+Scenario: Should be ignored
+Given A
+When B
+Then a notification will be logged
 ```
 
 # Comments
@@ -349,19 +332,42 @@ The following is an example setup for COLA Tests reports properties file:
 
 Classpath file: /cola-test-report.properties
 ```properties
-# The target URL
+# The target URL Template
 cola.tests.report.url=http://localhost:7919/rest/to/${type}
 
 # HTTP Method: get/post/put
 cola.tests.report.method=post
 
-# Codes
+# State Codes
 cola.tests.report.code.fail=Fail
 cola.tests.report.code.pass=Pass
 
-# Template
+# Request Body Template
 cola.tests.report.body.template={ "type":"${type}", "state":"${state}", "error":"${error}" }
 cola.tests.report.body.content-type=application/json
 ```
 
+COLA Tests Reports work by replacing template parameters in both report url and/or the body template. By default it provides two parameters:
+
+1. ```state``` - The state of the executed test. If the test has failed, the state will be the value set in **cola.tests.report.code.fail**. If the state has passed, the state will be the value set in **cola.tests.report.code.pass**.
+
+1. ```error``` - Error message and stack trace of the failure.
+
+Custom parameters, such as ```type``` in the above example, can be passed as arguments to the template as shown in the next section.
+
 ###3. Introduce it in your Gherkin stories
+
+COLA Test Reports can then be set for the Future and/or Scenarios. Reports declared at the Feature level will be applied to all Scenarios. Reports declared at the Scenario level will only be applied to the Scenario itself.
+
+The following example shows a Feature annotated with COLA Test REST Report:
+
+```gherkin
+#report> type:feature
+Feature: Ignore Feature
+
+#report> type:scenario
+Scenario: Should ignore feature
+Given A
+When B
+Then not executed
+```
