@@ -407,8 +407,10 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 IDE JUnit 4 tests runners look into the JUnit POJO in order to find out if there's an annotated @Test method. If there's one, the IDE will allow the class to be executed. Because COLA Tests are injected, the IDE never detects that the POJO is to be executed as a JUnit test.
 
-To get around this limitation, COLA Tests look for the existence of an abstract class ```cola.ide.BaseColaTest``` with a JUnit annotated @Test method named ```iWillBeRemoved``` that its inherited by all other tests.
+To get around this limitation, COLA Tests look for the existence of the abstract class ```cola.ide.BaseColaTest``` with a JUnit annotated @Test method named ```iWillBeRemoved```. All COLA Tests JUnit POJO can then inherit this base class in order to be executable from the IDE.
 
 The annotated method used to trigger the IDE is removed from the class and never executed.
 
 These defaults can be overwritten in COLA Tests Maven Plugin, Gradle Plugin and IDEA Plugin.
+
+The [Spring COLA Tests](https://github.com/bmsantos/spring-cola-tests/tree/master/src/test/java) example project use the default in order to minimize required configuration.
