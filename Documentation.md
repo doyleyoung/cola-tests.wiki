@@ -311,7 +311,7 @@ Given ...
 
 # REST Reporting
 
-In some cases you might want to report the result of your test straight to a issue tracker, logger or any other sort of REST endpoint in order to update the state of the issue or just as a simple notification.
+In some cases you might want to report the result of your test straight to an issue/feature tracker such as GitHub, GitLab, JetBrains You Track, Atlassian JIRA or any other issue/feature tracker with an available REST API. Another option might be to simply log it to a REST based logger such as GrayLog2 or Splunk as a simple notification.
 
 COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpose.
 
@@ -359,7 +359,7 @@ Custom parameters, such as ```type``` in the above example, can be passed as arg
 
 COLA Test Reports can then be added to Feature and/or Scenarios. Reports declared at the Feature level will be applied to all Scenarios. Reports declared at the Scenario level will only be applied to the Scenario itself.
 
-The following example shows a Feature annotated with COLA Test REST Report:
+The following example shows a Feature and its Scenario annotated with COLA Test REST Report plugin:
 
 ```gherkin
 #report> type:feature
@@ -371,3 +371,11 @@ Given A
 When B
 Then not executed
 ```
+
+The notation follows the following convention:
+
+```#[Report Plugin Name]> key1:value1 ... keyN:valueN```
+
+And, from the above Feature example, we have that the default plugin is named ```report``` and passes a custom key to the report plugin that can be used in the URL or Body template.
+
+Users are encouraged to create their own report plugins.
