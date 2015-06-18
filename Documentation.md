@@ -357,7 +357,7 @@ Custom parameters, such as ```type``` in the above example, can be passed as arg
 
 ###3. Introduce it in your Gherkin stories
 
-COLA Test Reports can then be set for the Future and/or Scenarios. Reports declared at the Feature level will be applied to all Scenarios. Reports declared at the Scenario level will only be applied to the Scenario itself.
+COLA Test Reports can then be added to Feature and/or Scenarios. Reports declared at the Feature level will be applied to all Scenarios. Reports declared at the Scenario level will only be applied to the Scenario itself.
 
 The following example shows a Feature annotated with COLA Test REST Report:
 
