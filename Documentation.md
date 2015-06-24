@@ -25,7 +25,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 ###2. The @Feature annotation
 
-The @Feature annotation can be used to annotated gherkin features fields.
+The @Feature annotation can be used to annotate Gherkin feature fields.
 
 **Java**
 ```java
