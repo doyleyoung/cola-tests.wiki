@@ -11,6 +11,7 @@ By default, [Gherkin features](https://github.com/cucumber/cucumber/wiki/Feature
 **Java**
 ```java
 ...
+    // Field must be final
     private final String stories =
         "Feature: Introduce addition\n"
             + "Scenario: Should add two numbers\n"
@@ -30,9 +31,11 @@ The @Feature annotation can be used to annotate Gherkin feature fields.
 **Java**
 ```java
 ...
+    // Field must be final
     @Feature
     private final String featureOne = ...
 
+    // Field must be final
     @Feature
     private final String featureTwo = ...
 ...
