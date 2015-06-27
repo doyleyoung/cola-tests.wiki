@@ -70,7 +70,9 @@ With this information it is then possible to imagine what the business feature m
 File: [greeting-controller.feature](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-spring/src/test/java/com/github/bmsantos/kotlin/boot/controller/greeting-controller.feature)
 ```gherkin
 Feature: Greet visitors
-As a company, we want to greet visitors in order to increase customer satisfaction.
+As a company
+We want to greet visitors
+Because it will increase customer satisfaction
 
 Scenario: Should have default greeting
 When a greeting request is submitted
