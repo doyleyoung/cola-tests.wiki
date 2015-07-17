@@ -23,6 +23,8 @@ Just add COLA Tests to your build environment and you are ready to fly!
 
 # Contributors
 
-[Bruno Santos](https://github.com/bmsantos)\\
-[Daniel Beland](https://github.com/dcendents)\\
+[Bruno Santos](https://github.com/bmsantos)
+
+[Daniel Beland](https://github.com/dcendents)
+
 [Doyle Young](https://github.com/doyleyoung)
