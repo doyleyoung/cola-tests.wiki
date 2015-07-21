@@ -1,6 +1,6 @@
 # Version 0.4.0
 
-1. COLA Tests are now fully instrumented and can be enabled through Java agent settings
+1. COLA Tests are now fully instrumented and can be enabled by setting the cola-tests jar as a Java agent
 1. COLA Tests can now use JUnit Runners that require a specialized constructor
 1. Introduced the @IdeEnabler annotation - default or settings for class and test method are no longer used
 1. COLA compiler errors are now reported at run-time by means of an injected and failing test method
