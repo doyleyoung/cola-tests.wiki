@@ -406,14 +406,10 @@ Users are encouraged to create their own report plugins.
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ReportColaTest.java).
 
-# IDE Enabling defaults
+# IDE Enabling
 
 IDE JUnit 4 tests runners look into the JUnit POJO in order to find out if there's an annotated @Test method. If there's one, the IDE will allow the class to be executed. Because COLA Tests are injected, the IDE never detects that the POJO is to be executed as a JUnit test.
 
-To get around this limitation, COLA Tests look for the existence of the abstract class ```cola.ide.BaseColaTest``` with a JUnit annotated @Test method named ```iWillBeRemoved```. All COLA Tests JUnit POJO can then inherit this base class in order to be executable from the IDE.
+To get around this limitation, COLA Tests provide the @IdeEnabler annotation that can be used to annotate any @Test method used to trigger the IDE JUnit runner. The annotated method used to trigger the IDE is removed from the class and never executed. It is recommended for this method to live in a base class common to all tests.
 
-The annotated method used to trigger the IDE is removed from the class and never executed.
-
-These defaults can be overwritten in COLA Tests Maven Plugin, Gradle Plugin and IDEA Plugin.
-
-The [Spring COLA Tests](https://github.com/bmsantos/spring-cola-tests/tree/master/src/test/java) example project uses the defaults in order to minimize configuration.
+See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/BaseColaTest.java).
