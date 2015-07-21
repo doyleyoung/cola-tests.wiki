@@ -410,6 +410,6 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 IDE JUnit 4 tests runners look into the JUnit POJO in order to find out if there's an annotated @Test method. If there's one, the IDE will allow the class to be executed. Because COLA Tests are injected, the IDE never detects that the POJO is to be executed as a JUnit test.
 
-To get around this limitation, COLA Tests provide the @IdeEnabler annotation that can be used to annotate any @Test method used to trigger the IDE JUnit runner. The annotated method used to trigger the IDE is removed from the class and never executed. It is recommended for this method to live in a base class common to all tests.
+To get around this limitation, COLA Tests provide the **@IdeEnabler** annotation that can be used to annotate any @Test method used to trigger the IDE JUnit runner. The annotated method used to trigger the IDE is removed from the class and never executed. It is recommended for this method to live in a base class common to all tests.
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/BaseColaTest.java).
