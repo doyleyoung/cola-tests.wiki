@@ -2,7 +2,7 @@
 
 The plugin documentation can be found [here](http://bmsantos.github.io/cola-maven-plugin//docs/index.html)
 
-###Maven Setup:
+### Example Maven setup:
 ```xml
 
     <properties>
