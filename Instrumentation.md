@@ -27,6 +27,8 @@ An example setup for Surefire is shown below:
 
 ### Gradle
 
+If using the Java plugin, just set the test jvmArgs:
+
 ```groovy
 test {
     jvmArgs '-javaagent:/path/to/com/github/bmsantos/cola-tests/0.4.0/cola-tests-0.4.0.jar'
