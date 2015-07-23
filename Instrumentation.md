@@ -1,4 +1,4 @@
-COLA Tests can be enabled through Java instrumentation. Instrumentation will inject the COLA Tests test methods at runtime. Because of this it does not require cola-maven-plugin or gradle-plugin for maven or gradle, respectively. 
+COLA Tests can be enabled through Java instrumentation. Instrumentation will inject the JUnit test methods at runtime. Because of this it does not require cola-maven-plugin or gradle-plugin for maven or gradle, respectively. 
 
 ### Maven example
 
