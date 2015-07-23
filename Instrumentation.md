@@ -1,9 +1,6 @@
 COLA Tests can be enabled through Java instrumentation.
 
-#### Global setup
-
-
-#### Maven example
+### Maven example
 
 To enable COLA Tests in Maven Surefire of Failsafe plugins, just add ```<argLine>-javaagent:/path/to/cola-tests-x.x.x.jar</argLine>``` to their configuration.
 
@@ -26,4 +23,12 @@ An example setup for Surefire is shown below:
                 </configuration>
             </plugin>
 ...
+```
+
+### Gradle
+
+```groovy
+test {
+    jvmArgs '-javaagent:/path/to/com/github/bmsantos/cola-tests/0.4.0/cola-tests-0.4.0.jar'
+}
 ```
