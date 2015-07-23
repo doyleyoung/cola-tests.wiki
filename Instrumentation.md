@@ -36,3 +36,5 @@ test {
     jvmArgs '-javaagent:/path/to/com/github/bmsantos/cola-tests/0.4.0/cola-tests-0.4.0.jar'
 }
 ```
+
+See example [here](https://github.com/bmsantos/cola-examples/tree/master/java/gradle-instrumented)
