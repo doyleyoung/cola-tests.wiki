@@ -33,6 +33,8 @@ test {
 }
 ```
 
+See example [here](https://github.com/bmsantos/cola-gradle-plugin/tree/master/consumer)
+
 ### Incremental Usage
 
 ```gradle
@@ -86,3 +88,5 @@ test {
     testClassesDir = icolac.destinationDir
 }
 ```
+
+See example [here](https://github.com/bmsantos/cola-gradle-plugin/tree/master/incremental-consumer)
