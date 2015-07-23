@@ -25,6 +25,8 @@ An example setup for Surefire is shown below:
 ...
 ```
 
+See example [here](https://github.com/bmsantos/cola-examples/tree/master/java/cdi-instrumented)
+
 ### Gradle
 
 If using the Java plugin, just set the test jvmArgs:
