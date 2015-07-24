@@ -16,7 +16,7 @@ Just add COLA Tests to your build environment and you are ready to fly!
 * [IDEA plugin](https://plugins.jetbrains.com/plugin/7700?pr=idea) <sup>**([1](#not_required))**</sup>
 * [Eclipse plugin](https://marketplace.eclipse.org/content/cola-tests-m2e-connector) <sup>**([2](#eclipse))**</sup>
 
-<a name="not_required"></a>**(1)** - _Not required if using instrumentation (0.4.0+)
+<a name="not_required"></a>**(1)** - _Not required if using instrumentation (0.4.0+)_
 
 <a name="not_required"></a>**(2)** - _Obsolete since version 0.3.0_
 
