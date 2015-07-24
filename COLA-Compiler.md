@@ -6,8 +6,10 @@ Download: colac [latest](https://raw.githubusercontent.com/bmsantos/cola-maven-p
 
 First check the cola-tests version:
 
-#java -jar colac.jar --version
+```
+$java -jar colac.jar --version
 cola-tests-compiler 0.4.0
+```
 
 Then download the respective cola-tests version from Maven Central Repository and add it to your tests class path.
 
