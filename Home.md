@@ -10,7 +10,7 @@ Just add COLA Tests to your build environment and you are ready to fly!
 
 ## Includes
 * Full Gherkin syntax support
-* [Instrumented](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation)
+* [Instrumentation](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation)
 * [Maven plugin](https://github.com/bmsantos/cola-maven-plugin) <sup>**([1](#not_required))**</sup>
 * [Gradle plugin](https://github.com/bmsantos/cola-gradle-plugin) <sup>**([1](#not_required))**</sup>
 * [IDEA plugin](https://plugins.jetbrains.com/plugin/7700?pr=idea) <sup>**([1](#not_required))**</sup>
