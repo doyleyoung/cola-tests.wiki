@@ -15,6 +15,7 @@ Just add COLA Tests to your build environment and you are ready to fly!
 * [Gradle plugin](https://github.com/bmsantos/cola-gradle-plugin) <sup>**([1](#not_required))**</sup>
 * [IDEA plugin](https://plugins.jetbrains.com/plugin/7700?pr=idea) <sup>**([1](#not_required))**</sup>
 * [Eclipse plugin](https://marketplace.eclipse.org/content/cola-tests-m2e-connector) <sup>**([2](#eclipse))**</sup>
+* REST Reporting
 
 <a name="not_required"></a>**(1)** - _Not required if using instrumentation (0.4.0+)_
 
