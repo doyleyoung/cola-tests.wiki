@@ -14,6 +14,7 @@ Then download the respective cola-tests version from Maven Central Repository an
 Add respective cola-tests library and its dependencies to the JUnit test classpath.
 
 Dependencies:
+
 1. asm-5.0.3.jar
 1. cola-tests.jar (must be same version as colac)
 1. gherkin-2.12.2.jar
