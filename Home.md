@@ -17,6 +17,7 @@ Just add COLA Tests to your build environment and you are ready to fly!
 * [Eclipse plugin](https://marketplace.eclipse.org/content/cola-tests-m2e-connector) <sup>**([2](#eclipse))**</sup>
 
 <a name="not_required"></a>**(1)** - _Not required if using instrumentation (0.4.0+)
+
 <a name="not_required"></a>**(2)** - _Obsolete since version 0.3.0_
 
 ## Why COLA and not RedBull?
