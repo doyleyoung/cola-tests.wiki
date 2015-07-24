@@ -14,15 +14,15 @@ Then download the respective cola-tests version from Maven Central Repository an
 Add respective cola-tests library and its dependencies to the JUnit test classpath.
 
 Dependencies:
-# asm-5.0.3.jar
-# cola-tests.jar (must be same version as colac)
-# gherkin-2.12.2.jar
-# jcommander-1.35.jar
-# log4j-1.2.17.jar
-# plexus-build-api-0.0.7.jar
-# plexus-utils-1.5.8.jar
-# slf4j-api-1.7.2.jar
-# slf4j-log4j12-1.7.5.jar (optional)
+1. asm-5.0.3.jar
+1. cola-tests.jar (must be same version as colac)
+1. gherkin-2.12.2.jar
+1. jcommander-1.35.jar
+1. plexus-build-api-0.0.7.jar
+1. plexus-utils-1.5.8.jar
+1. slf4j-api-1.7.2.jar
+1. log4j-1.2.17.jar (optional)
+1. slf4j-log4j12-1.7.5.jar (optional)
 
 **colac** help:
 ```
