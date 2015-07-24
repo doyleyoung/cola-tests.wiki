@@ -2,7 +2,7 @@ If you are not using Instrumentation, Maven or Gradle then COLA Tests allow user
 
 **colac** help:
 ```bash
-#java -jar colac.jar --help
+$java -jar colac.jar --help
 Usage: java -jar /path/to/cola-tests.jar [options]
   Options:
     -h, --help
