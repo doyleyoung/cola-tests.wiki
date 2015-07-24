@@ -13,6 +13,7 @@ This is just a small space to capture resources, books, videos, blogs, events or
 
 * [Pickles](http://www.picklesdoc.com/)
 * [Relish](https://www.relishapp.com/)
+* [FitNesse](http://fitnesse.org/)
 
 ## Books
 
