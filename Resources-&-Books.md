@@ -1,9 +1,18 @@
+This is just a small space to capture resources, books, videos, blogs, events or anything else that could be of added value to the **Specification By Example** view and it will never be complete!
+
+#### ___You are encouraged to contribute to the list!___
+
 ## Other Great Frameworks
 
 * [Cucumber](https://cucumber.io/)
 * [jBehave](http://jbehave.org)
 * [Concordion](http://concordion.org/)
 * [behat](http://docs.behat.org/en/v2.5/)
+
+## Living Documentation Applications
+
+* [Pickles](http://www.picklesdoc.com/)
+* [Relish](https://www.relishapp.com/)
 
 ## Books
 
