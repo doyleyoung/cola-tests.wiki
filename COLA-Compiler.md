@@ -1,7 +1,7 @@
 If you are not using Instrumentation, Maven or Gradle then COLA Tests allow users to compile tests from the command line through __colac__.
 
 **colac** help:
-```bash
+```
 $java -jar colac.jar --help
 Usage: java -jar /path/to/cola-tests.jar [options]
   Options:
