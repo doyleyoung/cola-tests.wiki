@@ -1,10 +1,8 @@
 ## Java Contexts and Dependency Injection Example
 
-If you are or have ever developed a J2EE 6 based application, you might have noticed that CDI is a foundational aspect of such architecture. It is supported by several J2EE application servers such as Caucho's Resin, IBM's WebSphere, Oracle's Glassfish, Red Hat's JBoss and many others. CDI is similar to core Spring and Guice frameworks. CDI simplifies and sanitizes the API for DI and AOP. If you have worked with Spring or Guice, you will find CDI easy to use and easy to learn. If you are new to Dependency Injection (DI), then CDI is an easy on ramp for picking up DI quickly. CDI is simpler to use and learn.
+If you are or have ever developed a J2EE 6 based application, you might have noticed that CDI is a foundational aspect of such architecture. It is supported by several J2EE application servers such as Caucho's Resin, IBM's WebSphere, Oracle's Glassfish, Red Hat's JBoss and many others. CDI is similar to core Spring and Guice frameworks. CDI simplifies and sanitizes the API for DI and AOP. If you have worked with Spring or Guice, you will find CDI easy to use and easy to learn.
 
-CDI can be used standalone and can be embedded into any application.
-
-But how do we go around testing such applications? For that we can make use of [Jglue CDI-Unit](http://jglue.org/cdi-unit-user-guide/) project.
+CDI can be used standalone and can be embedded into any application. But how do we go around testing such applications? For that we can make use of [Jglue CDI-Unit](http://jglue.org/cdi-unit-user-guide/) project.
 
 This COLA Tests tutorial creates an imaginary Gherkin feature for the Starship example provided in Jglue's CDI-Unit user-guide.
 
