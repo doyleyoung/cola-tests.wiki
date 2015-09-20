@@ -8,6 +8,7 @@ This is just a small space to capture resources, books, videos, blogs, events or
 * [jBehave](http://jbehave.org)
 * [Concordion](http://concordion.org/)
 * [behat](http://docs.behat.org/en/v2.5/)
+* [JGiven](https://github.com/TNG/JGiven)
 
 ## Living Documentation Applications
 
