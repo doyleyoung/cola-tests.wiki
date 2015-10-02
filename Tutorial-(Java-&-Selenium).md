@@ -132,3 +132,113 @@ public class GoogleWineSearchTest extends BaseColaTest {
 ...
 ```
 
+And you should now be able to execute the test from your IDE as a normal JUnit test.
+
+###3. Adding the Selenium driver
+
+Great! We've implemented the COLA Tests mapping. Now we need to introduce the Selenium driver. I've opted to place all Selenium driver functionality in the BaseColaTest class. Overall this gives a much cleaner test code but, if ever desired, it also allows to easily move to a [Page Object](http://martinfowler.com/bliki/PageObject.html) structure.
+
+File: [BaseColaTest](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/src/test/java/com/github/bmsantos/selenium/BaseColaTest.java)
+
+```java
+public abstract class BaseColaTest {
+
+    public static String baseUrl = "http://google.com";
+    private static WebDriver driver;
+
+    public BaseColaTest() {
+        if (driver == null) {
+            createDriver();
+        }
+    }
+
+    @AfterClass
+    public static void quitDriver() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+        }
+    }
+
+    public WebDriver getDriver() {
+        return driver;
+    }
+
+    private void createDriver() {
+        driver = new FirefoxDriver();
+        driver.manage().timeouts().implicitlyWait(10, SECONDS);
+    }
+
+    @IdeEnabler
+    @Test
+    public void thisTestWillNotExecute() {
+        fail("This test failed because it is not supposed to be executed!");
+    }
+}
+```
+
+As you might have noticed, for this example, we are using the Firefox Selenium driver. Feel free to try others, but you might need to install a browser specific driver. Or, if you prefer, you might want to have a go with [PhantomJS](http://phantomjs.org/) for a headless browser setup.
+
+
+###4. Test implementation
+
+The test strategy is really simple:
+
+```gherkin
+    Given a <beverage>
+```
+-> Store the desired beverage
+
+```gherkin
+    When a google search is performed
+```
+-> 1. Open Google page
+-> 2. Introduce the beverage search string in the input field
+-> 3. Submit the search form
+
+```gherkin
+    Then the <beverage> wikipedia entry will be present
+```
+-> Verify that the wikipedia entry is present as a page result
+
+When implemented we might have something similar to the following:
+
+```java
+@Features("google-wine-search")
+public class GoogleWineSearchTest extends BaseColaTest {
+
+    public static final String ENTRY_PREFIX = "//cite[normalize-space(.) = 'https://en.wikipedia.org/wiki/";
+    public static final String SEARCH_ELEMENT = "//input[@title='Search']";
+
+    private String beverage;
+
+    @Before
+    public void setUp() {
+        getDriver().get(baseUrl);
+    }
+
+    @Given("a <beverage>")
+    public void chooseBeverage(@Projection("beverage") final String beverage) {
+        this.beverage = beverage;
+    }
+
+    @When("a google search is performed")
+    public void performGoogleSearch() {
+        getDriver().get(baseUrl);
+        final WebElement input = getDriver().findElement(xpath(SEARCH_ELEMENT));
+        input.sendKeys(beverage + RETURN);
+    }
+
+    @Then("the <beverage> wikipedia entry will be present")
+    public void verifyBeverageIsPresentInWikipedia(@Projection("beverage") final String beverage) {
+        final WebElement wikipediaEntry = getDriver().findElement(
+          xpath(ENTRY_PREFIX + beverage.replace(" ", "_") + "']"));
+
+        assertThat(wikipediaEntry).isNotNull();
+    }
+}
+```
+
+That's it!
+
+COLA Tests are easy! :smiley:
