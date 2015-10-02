@@ -81,3 +81,54 @@ The above feature makes use of a single __Scenario Outline__. A Feature can incl
 
 In this case we will end up with 4 projections, one test for each beverage entry.
 
+###2. Create the COLA Test
+
+Let's start by implement the base structure for the test.
+
+```java
+Features("google-wine-search")
+public class GoogleWineSearchTest {
+
+    @Given("a <beverage>")
+    public void chooseBeverage(@Projection("beverage") final String beverage) {
+    }
+
+    @When("a google search is performed")
+    public void performGoogleSearch() {
+    }
+
+    @Then("the <beverage> wikipedia entry will be present")
+    public void verifyBeverageIsPresentInWikipedia(@Projection("beverage") final String beverage) {
+        fail("Failed!");
+    }
+}
+```
+
+If you run the test from command line using:
+
+```bash
+mvn clean test
+```
+
+Your test should now execute and fail. But you will not be able to execute the test from the IDE. This is because JUnit IDE plugins require a __@Test__ to be defined in the source. So, let's add one:
+
+File: [BaseColaTest](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/src/test/java/com/github/bmsantos/selenium/BaseColaTest.java)
+
+```java
+public abstract class BaseColaTest {
+    @IdeEnabler
+    @Test
+    public void thisTestWillNotExecute() {
+        fail("This test failed because it is not supposed to be executed!");
+    }
+}
+```
+
+And apply it in the test class:
+
+```java
+@Features("google-wine-search")
+public class GoogleWineSearchTest extends BaseColaTest {
+...
+```
+
