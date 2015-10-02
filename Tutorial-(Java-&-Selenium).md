@@ -187,19 +187,22 @@ The test strategy is really simple:
 ```gherkin
     Given a <beverage>
 ```
--> Store the desired beverage
+
+* Store the desired beverage
 
 ```gherkin
     When a google search is performed
 ```
--> 1. Open Google page
--> 2. Introduce the beverage search string in the input field
--> 3. Submit the search form
+
+* - Open Google page
+* - Introduce the beverage search string in the input field
+* - Submit the search form
 
 ```gherkin
     Then the <beverage> wikipedia entry will be present
 ```
--> Verify that the wikipedia entry is present as a page result
+
+* - Verify that the wikipedia entry is present as a page result
 
 When implemented we might have something similar to the following:
 
