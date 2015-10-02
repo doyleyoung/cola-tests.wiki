@@ -1,1 +1,83 @@
-TBD
+## Selenium example
+
+Selenium is a great tool that facilitates test automation for web based applications. This example will set up a simple COLA Tests based Selenium test. The test itself is a simple Google Search for some excellent wines, but feel free to adapt it to you favorite beverages.
+
+This tutorial uses Maven for project setup, but you are more than welcome to try it using [Gradle](https://github.com/bmsantos/cola-tests/wiki/COLA-Gradle-Plugin).
+
+The sample project setup is available on [GitHub](https://github.com/bmsantos/cola-examples/tree/master/java/selenium)
+
+File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/pom.xml)
+
+```xml
+...
+    <properties>
+        <cola.version>0.4.0</cola.version>
+        <cola.agent>${settings.localRepository}/com/github/bmsantos/cola-tests/${cola.version}/cola-tests-${cola.version}.jar</cola.agent>
+    </properties>
+
+    <dependencies>
+...
+        <dependency>
+            <groupId>com.github.bmsantos</groupId>
+            <artifactId>cola-tests</artifactId>
+            <version>${cola.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>2.47.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+...
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.18.1</version>
+                <configuration>
+                    <argLine>-javaagent:${cola.agent}</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+...
+</project>
+
+```
+> Note: The above works just great in IDEA but, if you are using Eclipse and intend to run the tests from the IDE (and who ever does that right?) then it is just simpler if you use the [COLA Maven Plugin](https://github.com/bmsantos/cola-tests/wiki/COLA-Maven-Plugin) instead of [COLA Instrumentation](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation).
+
+The pom imports (among others) the cola-tests and selenium dependencies and sets the cola-tests javaagent to be used in maven-surefire-plugin.
+
+###1. Create the business feature
+
+Features are business goals normally defined by the customer. They are great for acceptance testing. Gherkin based frameworks, such as COLA Tests and Cucumber are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, its main use is to test and ensure that customer requirements are satisfied.
+
+So, the first step is then to find out the business features of this simple application using plain English.
+
+File: [goole-wine-search.feature](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/src/test/java/com/github/bmsantos/selenium/google-wine-search.feature)
+
+```gherkin
+Feature: Should find beverages
+
+  Scenario Outline: Should find beverages
+    Given a <beverage>
+    When a google search is performed
+    Then the <beverage> wikipedia entry will be present
+
+  Examples:
+    | beverage            |
+    | Vinho Verde         |
+    | Port wine           |
+    | Albariño            |
+    | Cava (Spanish_wine) |
+```
+
+The above feature makes use of a single __Scenario Outline__. A Feature can include one or more Scenario or Scenario Outline. The Senario Outline differ from the normal Scenario because they are composed by examples. Each entry in the Examples table will be a new test __projection__.
+
+In this case we will end up with 4 projections, one test for each beverage entry.
+
