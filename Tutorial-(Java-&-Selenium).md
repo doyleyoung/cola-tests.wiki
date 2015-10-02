@@ -194,15 +194,15 @@ The test strategy is really simple:
     When a google search is performed
 ```
 
-* - Open Google page
-* - Introduce the beverage search string in the input field
-* - Submit the search form
+* Open Google page
+* Introduce the beverage search string in the input field
+* Submit the search form
 
 ```gherkin
     Then the <beverage> wikipedia entry will be present
 ```
 
-* - Verify that the wikipedia entry is present as a page result
+* Verify that the wikipedia entry is present as a page result
 
 When implemented we might have something similar to the following:
 
