@@ -62,7 +62,7 @@ So, the first step is then to find out the business features of this simple appl
 File: [goole-wine-search.feature](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/src/test/java/com/github/bmsantos/selenium/google-wine-search.feature)
 
 ```gherkin
-Feature: Should find beverages
+Feature: Find beverages
 
   Scenario Outline: Should find beverages
     Given a <beverage>
