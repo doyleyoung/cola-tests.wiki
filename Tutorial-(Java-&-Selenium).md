@@ -133,6 +133,7 @@ public class GoogleWineSearchTest extends BaseColaTest {
 ```
 
 And you should now be able to execute the test from your IDE as a normal JUnit test.
+Notice the __@IdeEnabler__ annotation. Any method annotated with this annotation will be removed and not executed. It is used to trick the IDE JUnit test runner into believe that there are tests methods to be executed.
 
 ###3. Adding the Selenium driver
 
