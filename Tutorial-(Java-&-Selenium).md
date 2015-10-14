@@ -1,6 +1,6 @@
 ## Selenium example
 
-Selenium is a great tool that facilitates test automation for web based applications. This example will set up a simple COLA Tests based Selenium test. The test itself is a simple Google Search for some excellent wines, but feel free to adapt it to you favorite beverages.
+Selenium is a great tool that facilitates test automation for web based applications. This example will set up a simple COLA Tests based Selenium test. The test itself is a simple Google Search for some excellent wines, but feel free to adapt it to your favorite beverages.
 
 This tutorial uses Maven for project setup, but you are more than welcome to try it using [Gradle](https://github.com/bmsantos/cola-tests/wiki/COLA-Gradle-Plugin).
 
