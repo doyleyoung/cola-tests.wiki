@@ -136,7 +136,7 @@ And you should now be able to execute the test from your IDE as a normal JUnit t
 
 ###3. Adding the Selenium driver
 
-Great! We've implemented the COLA Tests mapping. Now we need to introduce the Selenium driver. I've opted to place all Selenium driver functionality in the BaseColaTest class. Overall this gives a much cleaner test code but, if ever desired, it also allows to easily move to a [Page Object](http://martinfowler.com/bliki/PageObject.html) structure.
+Great! We've implemented the COLA Tests mapping. Now we need to introduce the Selenium driver. I've opted to place all Selenium driver functionality in the BaseColaTest class. Overall this gives a much cleaner test code but, if ever desired, it also allows to easily move to a [Page Object](http://martinfowler.com/bliki/PageObject.html) structure. Once you're done with this tutorial, try to rewrite it using Page Objects.
 
 File: [BaseColaTest](https://github.com/bmsantos/cola-examples/blob/master/java/selenium/src/test/java/com/github/bmsantos/selenium/BaseColaTest.java)
 
