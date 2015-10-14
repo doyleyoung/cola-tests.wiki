@@ -49,7 +49,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/java/selen
 </project>
 
 ```
-> Note: The above works just great in IDEA but, if you are using Eclipse and intend to run the tests from the IDE (and who ever does that right?) then it is just simpler if you use the [COLA Maven Plugin](https://github.com/bmsantos/cola-tests/wiki/COLA-Maven-Plugin) instead of [COLA Instrumentation](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation).
+> Note: The above works just great in IDEA but, if you are using Eclipse and intend to run the tests from the IDE (and who would ever do such thing, right?) then it is just simpler if you use the [COLA Maven Plugin](https://github.com/bmsantos/cola-tests/wiki/COLA-Maven-Plugin) instead of [COLA Instrumentation](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation). Eclipse support for instrumentation is pretty ugly to setup.
 
 The pom imports (among others) the cola-tests and selenium dependencies and sets the cola-tests javaagent to be used in maven-surefire-plugin.
 
