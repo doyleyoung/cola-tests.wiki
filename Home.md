@@ -27,8 +27,11 @@ Just add COLA Tests to your build environment and you are ready to fly!
 
 ‘cola’ - Portuguese, noun - Glue or adhesive
 
-## Questions and Support
-Talk to us at [Open Source Talk](http://ost.io/@bmsantos/cola-tests) or at [Gitter](https://gitter.im/bmsantos/cola-maven-plugin?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+## For questions, support, feature requests or any other subject use
+
+[Open Source Talks](http://ost.io/@bmsantos/cola-tests)
+
+[Gitter](https://gitter.im/bmsantos/cola-maven-plugin?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 # Contributors
 
