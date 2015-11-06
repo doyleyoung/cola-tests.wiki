@@ -8,9 +8,12 @@ COLA Tests are different from all other BDD framework as it allows for developer
 
 Just add COLA Tests to your build environment and you are ready to fly!
 
-Have a go with one of the tutorials:
+Interested? Have a go with one of the tutorials:
+
 [Kotlin, Spring Framework & Mavem plugin](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Kotlin-&-maven-plugin%29)
+
 [Java & Selenium](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Java-&-Selenium%29)
+
 [Java & Instrumentation](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Java-instrumentation%29)
 
 ## Includes
