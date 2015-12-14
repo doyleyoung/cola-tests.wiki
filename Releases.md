@@ -1,3 +1,8 @@
+# Version 0.5.0
+
+1. Tag groups have been added. Tests can be grouped together for execution or exclusion.
+1. Introduced @DependsOn annotation - allows for other JUnit tests to be executed before a COLA Tests feature scenario and/or steps.
+
 # Version 0.4.0
 
 1. COLA Tests are now fully instrumented and can be enabled by setting the cola-tests jar as a Java agent
