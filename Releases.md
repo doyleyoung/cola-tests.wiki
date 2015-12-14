@@ -1,6 +1,6 @@
 # Version 0.5.0
 
-1. Tag groups have been added. COLA Tests features and scenarios can be grouped or isolated together for execution or exclusion.
+1. Tag groups have been added. COLA Tests features and/or scenarios can be grouped together or simply marked for execution or exclusion.
 1. Introduced @DependsOn annotation - allows for other JUnit tests to be executed before a COLA Tests feature scenario and/or steps.
 
 # Version 0.4.0
