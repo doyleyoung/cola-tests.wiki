@@ -1,14 +1,14 @@
 # Table of Contents
 
-- [Defining stories](#defining-stories)
-- [Creating tests steps](#creating-test-steps)
-- [Named parameters](#named-parameters)
-- [Regular expressions](#regular-expressions)
-- [Projections](#projections)
-- [Tags](#tags)
-- [Comments](#comments)
-- [REST reporting](#rest-reporting)
-- [IDE enabling](#ide-enabling)
+1. [Defining stories](#defining-stories)
+1. [Creating tests steps](#creating-test-steps)
+1. [Named parameters](#named-parameters)
+1. [Regular expressions](#regular-expressions)
+1. [Projections](#projections)
+1. [Tags](#tags)
+1. [Comments](#comments)
+1. [REST reporting](#rest-reporting)
+1. [IDE enabling](#ide-enabling)
 
 # Defining stories
 
