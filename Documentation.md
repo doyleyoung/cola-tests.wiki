@@ -259,6 +259,49 @@ Could be handled by the following COLA Test step handling methods:
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ExamplesColaTest.java).
 
+# Depending on external tests
+
+COLA Test classes and step methods can be annotated with the **@DependsOn** annotation. This annotation is used to execute external COLA or vanilla JUnit tests.
+
+### Order & Frequency
+
+ * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
+ * **COLA Test steps** annotated with @DependsOn will be executed right before the step.
+ * The @DependsOn annotation will execute the configured COLA or JUnit tests in the configured order, left first.
+
+**Java**
+```java
+@Features("contacts.feature")
+@DependsOn(DBInitializeConfigTest.class, DBDropAllConstactsTest.class)
+public class ContactsRestTest extends BaseColaTest {
+
+    @Given("a new contact")
+    @DependsOn(DBCreateContactTest.class)
+    public void givenANewContact() {
+        ...
+    }
+...
+```
+
+The above code snippet will execute the following for each Scenario in the set feature file
+
+```
+DBInitializeConfigTest
+DBDropAllConstactsTest
+...
+```
+
+And when the Scenario step is reached, the following is executed
+
+```
+DBCreateContactTest
+givenANewContact()
+...
+```
+
+The @DependsOn allows for a modular test approach with the advantage that the code being executed guarantees and asserts for its state by the simple fact that it is itself a test.
+
+
 # Tags
 
 Tags can be added to either Gherkin **Features** or **Scenarios**. Currently only the tags **@skip** and **@ignore** are processed and handled by COLA Tests. Users can also add tags for easy file grepping or for future execution filter/selection.
