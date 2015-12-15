@@ -1,3 +1,15 @@
+# Table of Contents
+
+* [Defining stories](#defining-stories)
+* [Creating tests steps](#creating-test-steps)
+* [Named parameters](#named-parameters)
+* [Regular expressions](#regular-expressions)
+* [Projections](#projections)
+* [Tags](#tags)
+* [Comments](#comments)
+* [REST reporting](#rest-reporting)
+* [IDE enabling](#ide-enabling)
+
 # Defining stories
 
 [Gherkin](https://github.com/cucumber/cucumber/wiki/Gherkin) is the language used to define user stories. Gherkin is a Business Readable, Domain Specific Language created especially for behavior descriptions. It’s perfectly usable for business analysts and product owners. At the same time it’s a perfect fit for developers. Tools like COLA Tests such as [Cucumber](https://cucumber.io/), [jBehave](http://jbehave.org/) and [Behat](http://docs.behat.org/en/v2.5/) use Gherkin to aid in making sure that the application keeps behaving as designed.
@@ -333,7 +345,7 @@ Scenario: Should have comment
 Given ...
 ```
 
-# REST Reporting
+# REST reporting
 
 In some cases you might want to report the result of your test straight to an issue/feature tracker such as GitHub, GitLab, JetBrains You Track, Atlassian JIRA or any other issue/feature tracker with an available REST API. Another option might be to simply log the result to a REST based logger such as GrayLog2 or Splunk.
 
@@ -406,7 +418,7 @@ Users are encouraged to create their own report plugins.
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ReportColaTest.java).
 
-# IDE Enabling
+# IDE enabling
 
 IDE JUnit 4 tests runners look into the JUnit POJO in order to find out if there's an annotated @Test method. If there's one, the IDE will allow the class to be executed. Because COLA Tests are injected, the IDE never detects that the POJO is to be executed as a JUnit test.
 
