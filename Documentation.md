@@ -5,6 +5,7 @@
 1. [Named parameters](#named-parameters)
 1. [Regular expressions](#regular-expressions)
 1. [Projections](#projections)
+1. [Depending on external tests](#depending-on-external-tests)
 1. [Tags](#tags)
 1. [Comments](#comments)
 1. [REST reporting](#rest-reporting)
