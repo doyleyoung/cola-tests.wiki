@@ -263,10 +263,10 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 COLA Test classes and step methods can be annotated with the **@DependsOn** annotation. This annotation is used to execute external COLA or vanilla JUnit tests.
 
-### Order & Frequency
+#### Order & Frequency
 
  * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
- * **COLA Test steps** annotated with @DependsOn will be executed right before the step.
+ * **COLA Test steps** annotated with @DependsOn will be executed **right before the annotated step**.
  * The @DependsOn annotation will execute the configured COLA or JUnit tests in the configured order, left first.
 
 **Java**
