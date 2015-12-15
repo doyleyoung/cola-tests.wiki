@@ -302,6 +302,7 @@ givenANewContact()
 
 The @DependsOn allows for a modular test approach with the advantage that the code being executed guarantees and asserts for its state by the simple fact that it is itself a test.
 
+See [Working Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt).
 
 # Tags
 
