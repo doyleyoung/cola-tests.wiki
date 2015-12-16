@@ -1,6 +1,7 @@
 # Table of Contents
 
 1. [Defining stories](#defining-stories)
+ 1. [The stories field](#1-the-stories-field)
 1. [Creating tests steps](#creating-test-steps)
 1. [Named parameters](#named-parameters)
 1. [Regular expressions](#regular-expressions)
