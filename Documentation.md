@@ -18,9 +18,8 @@
  1. [Grouping and Packs](#3-grouping-and-packs)
 1. [Comments](#comments)
 1. [REST reporting](#rest-reporting)
- 1. [1. Include reports plugin dependency](#1-nclude-reports-plugin-dependency)
+ 1. [Include reports plugin dependency](#1-nclude-reports-plugin-dependency)
  1. [Configure properties file](#2-configure-properties-file)
-
 1. [IDE enabling](#ide-enabling)
 
 # Defining stories
