@@ -11,13 +11,16 @@
  1. [Group extraction](#2-group-extraction)
 1. [Projections](#projections)
 1. [Depending on external tests](#depending-on-external-tests)
- 1. [Order & Frequency](#1-order-frequency)
+ 1. [Order & Frequency](#1-order--frequency)
 1. [Tags](#tags)
  1. [Skipping features or scenarios](#1-skipping-features-or-scenarios)
  1. [Ignoring features or scenarios](#2-ignoring-features-or-scenarios)
  1. [Grouping and Packs](#3-grouping-and-packs)
 1. [Comments](#comments)
 1. [REST reporting](#rest-reporting)
+ 1. [1. Include reports plugin dependency](#1-nclude-reports-plugin-dependency)
+ 1. [Configure properties file](#2-configure-properties-file)
+
 1. [IDE enabling](#ide-enabling)
 
 # Defining stories
