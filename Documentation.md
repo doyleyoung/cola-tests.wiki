@@ -3,7 +3,7 @@
 1. [Defining stories](#defining-stories)
  1. [The stories field](#1-the-stories-field)
  1. [The @Feature annotation](#2-the-feature-annotation)
- 1. [The @Features annotation](#3-the-eatures-annotation)
+ 1. [The @Features annotation](#3-the-features-annotation)
 1. [Creating tests steps](#creating-test-steps)
 1. [Named parameters](#named-parameters)
  1. [Step matching](#1-step-matching)
