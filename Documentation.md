@@ -389,11 +389,11 @@ User defined tags can be used in multiple features and/or scenarios to create gr
 Feature: Execute feature
 
 @my-pack2
-Scenario: Should execute pack2
+Scenario: Should execute my-pack2
 ...
 
 @my-other-pack
-Scenario: Should execute pack3
+Scenario: Should execute my-other-pack
 ...
 ```
 
