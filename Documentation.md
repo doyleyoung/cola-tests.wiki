@@ -14,6 +14,8 @@
  1. [Order & Frequency](#1-order-frequency)
 1. [Tags](#tags)
  1. [Skipping features or scenarios](#1-skipping-features-or-scenarios)
+ 1. [Ignoring features or scenarios](#2-ignoring-features-or-scenarios)
+ 1. [Grouping and Packs](#3-grouping-and-packs)
 1. [Comments](#comments)
 1. [REST reporting](#rest-reporting)
 1. [IDE enabling](#ide-enabling)
@@ -271,7 +273,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 COLA Test classes and step methods can be annotated with the **@DependsOn** annotation. This annotation is used to execute external COLA or vanilla JUnit tests.
 
-#### Order & Frequency
+####1. Order & Frequency
 
  * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
  * **COLA Test steps** annotated with @DependsOn will be executed **right before the annotated step**.
