@@ -314,7 +314,7 @@ Skipped features or scenarios will not be injected in the JUnit POJO and therefo
 
 The following Gherkin feature will be skipped by COLA Tests:
 
-```java
+```gherkin
 @skip
 Feature: Skip Feature
 
@@ -376,6 +376,30 @@ Then a notification will be logged
 ```
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/IgnoreColaTest.java).
+
+###3. Grouping and Packs
+
+User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs then be singled out for execution or excluded from it. This is done through the following JVM properties:
+
+* Singled-out for execution: -D**cola.group**=pack1,pack2,...,packN
+* Excluded from execution: -D**~cola.group**=pack1,pack2,...,packN
+
+```gherkin
+@my-feature
+Feature: Execute feature
+
+@my-pack2
+Scenario: Should execute pack2
+...
+
+@my-other-pack
+Scenario: Should execute pack3
+...
+```
+
+For example:
+
+- To single out my-pack2 for execution use -Dcola.group=pack2. To exclude it use -D~cola.group=my-pack2
 
 # Comments
 
