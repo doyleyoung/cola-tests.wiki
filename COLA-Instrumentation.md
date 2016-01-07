@@ -38,3 +38,11 @@ test {
 ```
 
 See example [here](https://github.com/bmsantos/cola-examples/tree/master/java/gradle-instrumented)
+
+### Kobalt
+
+```
+test {
+    jvmArgs("-javaagent:" + homeDir(".kobalt/repository/com/github/bmsantos/cola-tests/0.5.0/cola-tests-0.5.0.jar"))
+}
+```
