@@ -1,6 +1,6 @@
 ![COLA Tests](http://bmsantos.github.io/cola-maven-plugin/img/cola-tests-logo.png)
 
-[Join the conversation](https://cola-tests.herokuapp.com)
+[Join the BDD conversation](https://cola-tests.herokuapp.com)
 
 # What is COLA Tests?
 
