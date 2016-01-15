@@ -390,7 +390,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 ###3. Grouping and Packs
 
-User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs then be singled out for execution or excluded from it. This is done through the following JVM properties:
+User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs then be singled out for execution or exclusion. This is done through the following JVM properties:
 
 * Singled-out for execution: -D**cola.group**=pack1,pack2,...,packN
 * Excluded from execution: -D**~cola.group**=pack1,pack2,...,packN
