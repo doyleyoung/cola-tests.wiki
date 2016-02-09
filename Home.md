@@ -39,9 +39,7 @@ Interested? Have a go with one of the tutorials:
 
 ## Discussion group and chat
 
-[Open Source Talks](http://ost.io/@bmsantos/cola-tests)
-
-[Gitter](https://gitter.im/bmsantos/cola-maven-plugin?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+[Slack](https://cola-tests.herokuapp.com)
 
 # Contributors
 
