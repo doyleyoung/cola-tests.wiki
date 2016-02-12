@@ -17,6 +17,11 @@ This is just a small space to capture resources, books, videos, blogs, events or
 * [Relish](https://www.relishapp.com/)
 * [FitNesse](http://fitnesse.org/)
 
+## Hybrids (Testing framework & Living Documentation)
+
+* [Gauge](http://getgauge.io/index.html)
+* [DaSpec](http://daspec.com/)
+
 ## Books
 
 * [Specification By Example](http://www.manning.com/adzic/)
