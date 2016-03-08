@@ -6,9 +6,9 @@
 
 Simple but powerful BDD framework for JUnit tests.
 
-COLA Tests are different from all other BDD framework as it allows for developers to keep using any JUnit Runner without having to do any complex configuration or setup!
+COLA Tests are different from all other BDD framework as it allows for developers to keep using any JUnit Runner without having to do any complex configuration or setup.
 
-Just add COLA Tests to your build environment and you are ready to fly!
+Just add COLA Tests to your build environment and you are ready to fly.
 
 Interested? Have a go with one of the tutorials:
 
