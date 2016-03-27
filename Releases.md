@@ -1,3 +1,13 @@
+# Version 0.5.5
+
+1. Dependency Injection for Test Composition - @ColaInjectable and @ColaInjected annotations were introduced to facilitate state sharing between composed tests. Test Composition is enabled when @DependsOn annotation is used.
+1. Allow @DependsOn to run single test method - Refactored @DependsOn to map to single JUnit test class. All test methods are selected by default but desired list can be defined.
+1. Introduce @Dependencies - Used to group more than one @DependsOn definition.
+1. Step alias support - Scenario steps can now have multiple alias in a single definition.
+1. Step composition - Added @PreSteps and @PostSteps annotations to allow for easy step composition.
+1. Enhanced failure details - Improved reporting of failure details
+1. Bug fixes - Immediately fail when feature file not found. Immediately fail when dependent test fails. 
+
 # Version 0.5.0
 
 1. Tag groups have been added. COLA Tests features and/or scenarios can be grouped together or simply marked for execution or exclusion.
