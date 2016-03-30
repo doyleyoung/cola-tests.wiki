@@ -7,6 +7,7 @@
 1. [Test steps](#test-steps)
  1. [Creating tests steps](#creating-test-steps)
  1. [Aliases](#aliases)
+ 1. [Step composition](#step-composition)
 1. [Named parameters](#named-parameters)
 1. [Regular expressions](#regular-expressions)
  1. [Step matching](#1-step-matching)
@@ -158,6 +159,34 @@ public void givenAnItemPrice(@Assigned("price") final Double itemPrice) {
 ...
 }
 ```
+
+### Step composition
+
+Step composition allows for **implicit steps** to be called before and/or after the step to be executed. The implicit steps to be invoked can be defined using the @PreSteps and @PostSteps annotations.
+
+```java
+...
+
+    @Given("a user is logged in")
+    public void loginUser() {
+        ...
+    }
+
+    @Given("the user as a item in the cart")
+    public void addItemToCart() {
+        ...
+    }
+
+    @PreSteps({ "Given a user is logged in", "Given the user as a item in the cart" })
+    @When("a user checks out")
+    public void checkoutUser() {
+        ...
+    }
+
+...
+```
+
+
 
 # Named parameters
 
