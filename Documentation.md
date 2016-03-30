@@ -91,7 +91,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 In Gherkin language, test steps start with one of the following keywords: Given, When, Then, And or But.
 
-### Creating test steps
+###1. Creating test steps
 
 Test steps are mapped to Java methods by means of the **@Given**, **@When** and **@Then** annotations.
 
@@ -146,7 +146,7 @@ And when converted to a COLA Test could look something like this:
 
 Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a ```Given``` step, it will use the **@Given** annotation. If placed after a ```Then``` step, it will use the **@Then** annotation. All ```But``` steps have to use the **@Then** keyword.
 
-### Aliases
+###2. Aliases
 
 Test steps can have multiple alias in order to facilitate code sharing and linguistic integration for different scenarios.
 
@@ -160,7 +160,7 @@ public void givenAnItemPrice(@Assigned("price") final Double itemPrice) {
 }
 ```
 
-### Step composition
+###3. Step composition
 
 Step composition allows for **implicit steps** to be called before and/or after the step to be executed. The implicit steps to be invoked can be defined using the @PreSteps and @PostSteps annotations.
 
