@@ -4,7 +4,9 @@
  1. [The stories field](#1-the-stories-field)
  1. [The @Feature annotation](#2-the-feature-annotation)
  1. [The @Features annotation](#3-the-features-annotation)
-1. [Creating tests steps](#creating-test-steps)
+1. [Test steps](#test-steps)
+ 1. [Creating tests steps](#creating-test-steps)
+ 1. [Test step aliases](#test-step-aliases)
 1. [Named parameters](#named-parameters)
 1. [Regular expressions](#regular-expressions)
  1. [Step matching](#1-step-matching)
@@ -84,7 +86,11 @@ Feature files can have an extension of ```.feature```, ```.stories```, ```.story
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ClassColaTest.java).
 
-# Creating test steps
+# Test steps
+
+In Gherkin language, test steps start with one of the following keywords: Given, When, Then, And or But.
+
+### Creating test steps
 
 Test steps are mapped to Java methods by means of the **@Given**, **@When** and **@Then** annotations.
 
@@ -138,6 +144,20 @@ And when converted to a COLA Test could look something like this:
 ```
 
 Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a ```Given``` step, it will use the **@Given** annotation. If placed after a ```Then``` step, it will use the **@Then** annotation. All ```But``` steps have to use the **@Then** keyword.
+
+### Test step aliases
+
+Test steps can have multiple alias in order to facilitate linguistic integration within different scenarios.
+
+```java
+@Given({
+    "the item price is <price>",
+    "the item price becomes <price>"
+})
+public void givenAnItemPrice(@Assigned("price") final Double itemPrice) {
+...
+}
+```
 
 # Named parameters
 
