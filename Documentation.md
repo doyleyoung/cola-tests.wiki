@@ -147,7 +147,7 @@ Notice that all ```And``` are converted to their previous step keyword when conv
 
 ### Aliases
 
-Test steps can have multiple alias in order to facilitate linguistic integration within different scenarios.
+Test steps can have multiple alias in order to facilitate code sharing and linguistic integration for different scenarios.
 
 ```java
 @Given({
