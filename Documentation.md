@@ -13,8 +13,10 @@
  1. [Step matching](#1-step-matching)
  1. [Group extraction](#2-group-extraction)
 1. [Projections](#projections)
-1. [Depending on external tests](#depending-on-external-tests)
- 1. [Order & Frequency](#1-order--frequency)
+1. [Test Composition](#test-composition)
+ 1. [Composing tests](#composing-tests)
+ 1. [Depending on multiple tests](#depending-on-multiple-tests)
+ 1. [Order & frequency](#order-&-frequency)
 1. [Tags](#tags)
  1. [Skipping features or scenarios](#1-skipping-features-or-scenarios)
  1. [Ignoring features or scenarios](#2-ignoring-features-or-scenarios)
@@ -320,9 +322,13 @@ Could be handled by the following COLA Test step handling methods:
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ExamplesColaTest.java).
 
-# Depending on external tests
+# Test Composition
 
 COLA Test classes and step methods can be annotated with the **@DependsOn** annotation. This annotation is used to execute external COLA or vanilla JUnit tests.
+
+####1. Composing tests
+
+####1. Depending on multiple tests
 
 ####1. Order & Frequency
 
