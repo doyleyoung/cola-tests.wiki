@@ -15,8 +15,8 @@
 1. [Projections](#projections)
 1. [Test Composition](#test-composition)
  1. [Composing tests](#1-composing-tests)
- 1. [Depending on multiple tests](#1-depending-on-multiple-tests)
- 1. [Order & Frequency](#1-order--frequency)
+ 1. [Depending on multiple tests](#2-depending-on-multiple-tests)
+ 1. [Order & Frequency](#3-order--frequency)
 1. [Tags](#tags)
  1. [Skipping features or scenarios](#1-skipping-features-or-scenarios)
  1. [Ignoring features or scenarios](#2-ignoring-features-or-scenarios)
@@ -328,9 +328,13 @@ COLA Test classes and step methods can be annotated with the **@DependsOn** anno
 
 ####1. Composing tests
 
-####1. Depending on multiple tests
+TBD
 
-####1. Order & Frequency
+####2. Depending on multiple tests
+
+TBD
+
+####3. Order & Frequency
 
  * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
  * **COLA Test steps** annotated with @DependsOn will be executed **right before the annotated step**.
