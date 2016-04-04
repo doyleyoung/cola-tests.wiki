@@ -2,6 +2,10 @@ This is just a small space to capture resources, books, videos, blogs, events or
 
 #### ___You are encouraged to contribute to the list!___
 
+## Presentation Videos
+
+[Busting the BDD myths](https://vimeo.com/43612884)
+
 ## Other Great Frameworks
 
 * [Cucumber](https://cucumber.io/)
