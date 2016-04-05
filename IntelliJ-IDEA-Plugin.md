@@ -2,7 +2,7 @@
 
 See it at [JetBrains plugin repository](https://plugins.jetbrains.com/plugin/7700?pr=)
 
-**Note:** ```If using instrumentation to run your tests, then this plugin is not required.```
+**Note:** ```If using instrumentation to run your tests then this plugin is not required.```
 
 ## Installation
 
