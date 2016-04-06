@@ -16,7 +16,7 @@
 1. [Test Composition](#test-composition)
  1. [Composing tests](#1-composing-tests)
  1. [Depending on multiple tests](#2-depending-on-multiple-tests)
- 1. [Order & Frequency](#3-order--frequency)
+ 1. [State sharing](#3-state-sharing)
 1. [Tags](#tags)
  1. [Skipping features or scenarios](#1-skipping-features-or-scenarios)
  1. [Ignoring features or scenarios](#2-ignoring-features-or-scenarios)
@@ -324,55 +324,53 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 # Test Composition
 
-COLA Test classes and step methods can be annotated with the **@DependsOn** annotation. This annotation is used to execute external COLA or vanilla JUnit tests.
+What better to guarantee application state than an actual test? After all, a test is nothing more than a simple state validation. COLA Tests Test Composition is designed to facilitate test cases as building blocks for other tests.
+
+COLA Tests can be composed of any number of COLA Tests and/or plain simple JUnit tests and state can be shared through dependency injection.
 
 ####1. Composing tests
 
-TBD
-
-####2. Depending on multiple tests
-
-TBD
-
-####3. Order & Frequency
+A test can depend on another test through ***@DependsOn*** annotation.
 
  * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
  * **COLA Test steps** annotated with @DependsOn will be executed **right before the annotated step**.
- * The @DependsOn annotation will execute the configured COLA or JUnit tests in the configured order, left first.
+ * The @DependsOn annotation will execute the configured COLA or JUnit test in the configured order, left first.
+ * The @DependsOn annotation will only execute the selected methods, or all methods if none set.
 
 **Java**
 ```java
 @Features("contacts.feature")
-@DependsOn(DBInitializeConfigTest.class, DBDropAllConstactsTest.class)
+@DependsOn(DBInitializeConfigTest.class)
 public class ContactsRestTest extends BaseColaTest {
 
     @Given("a new contact")
-    @DependsOn(DBCreateContactTest.class)
+    @DependsOn(value="DBCreateContactTest.class", methods="createNewCo")
     public void givenANewContact() {
         ...
     }
 ...
 ```
 
-The above code snippet will execute the following for each Scenario in the set feature file
+####2. Depending on multiple tests
 
-```
-DBInitializeConfigTest
-DBDropAllConstactsTest
-...
-```
+Multiple tests can defined using ***@Dependencies*** annotation and will be executed in the provided order.
 
-And when the Scenario step is reached, the following is executed
-
-```
-DBCreateContactTest
-givenANewContact()
-...
+```java
+    @Dependencies({
+      @DependsOn(ExamplesColaTest.class),
+      @DependsOn(RegexColaTest.class)
+    })
 ```
 
-The @DependsOn allows for a modular test approach with the advantage that the code being executed guarantees and asserts for its state by the simple fact that it is itself a test.
+####3. State sharing
 
-See [Working Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt).
+TBW
+
+
+
+[Simple Test Composition Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt).
+
+[State Sharing Example](https://github.com/bmsantos/cola-examples/tree/master/java/injectables)
 
 # Tags
 
