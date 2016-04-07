@@ -324,16 +324,16 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 # Test Composition
 
-What better to guarantee application state than an actual test? After all, a test is nothing more than a simple state validation. COLA Tests Test Composition is designed to facilitate test cases as building blocks for other tests.
+What better way to guarantee application state than a test? After all, a test is nothing more than a simple state validation. In this spirit, COLA Tests ***Test Composition*** is designed to facilitate that test classes become building blocks to other test classes.
 
-COLA Tests can be composed of any number of COLA Tests and/or plain simple JUnit tests and state can be shared through dependency injection.
+COLA Tests can be composed of any number of COLA Tests and/or plain simple JUnit tests. In addition, ***state*** can be shared between COLA Tests.
 
 ####1. Composing tests
 
-A test can depend on another test through ***@DependsOn*** annotation.
+A test can depend on another test through the ***@DependsOn*** annotation.
 
- * **COLA Test classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
- * **COLA Test steps** annotated with @DependsOn will be executed **right before the annotated step**.
+ * COLA Test **classes** annotated with @DependsOn will execute the configured class(es) ***once per Scenario***.
+ * COLA Test **steps** annotated with @DependsOn will be executed **right before the annotated step**.
  * The @DependsOn annotation will execute the configured COLA or JUnit test in the configured order, left first.
  * The @DependsOn annotation will only execute the selected methods, or all methods if none set.
 
@@ -344,7 +344,7 @@ A test can depend on another test through ***@DependsOn*** annotation.
 public class ContactsRestTest extends BaseColaTest {
 
     @Given("a new contact")
-    @DependsOn(value="DBCreateContactTest.class", methods="createNewCo")
+    @DependsOn(value="DBCreateContactTest.class", methods="createNewContact")
     public void givenANewContact() {
         ...
     }
@@ -353,7 +353,7 @@ public class ContactsRestTest extends BaseColaTest {
 
 ####2. Depending on multiple tests
 
-Multiple tests can defined using ***@Dependencies*** annotation and will be executed in the provided order.
+Multiple test dependencies are defined using the ***@Dependencies*** annotation. Each dependency will be executed in the provided order.
 
 ```java
     @Dependencies({
@@ -368,7 +368,7 @@ TBW
 
 
 
-[Simple Test Composition Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt).
+[Simple Test Composition Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt)
 
 [State Sharing Example](https://github.com/bmsantos/cola-examples/tree/master/java/injectables)
 
@@ -447,7 +447,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 ###3. Grouping and Packs
 
-User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs then be singled out for execution or exclusion. This is done through the following JVM properties:
+User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs can then be singled out for execution or exclusion. This is done through the following JVM properties:
 
 * Singled-out for execution: -D**cola.group**=pack1,pack2,...,packN
 * Excluded from execution: -D**~cola.group**=pack1,pack2,...,packN
