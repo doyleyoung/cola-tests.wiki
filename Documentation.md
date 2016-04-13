@@ -364,9 +364,72 @@ Multiple test dependencies are defined using the ***@Dependencies*** annotation.
 
 ####3. State sharing
 
-TBW
+State sharing helps sharing state between different tests. For example, say you have a tests that performs a login into a web site using Selenium driver. This test can be reused on the logout tests since it ensures that a user is logged in before the logout tests is executed. The problem here is that in order for this arrangement to be possible, it is required to share the Selenium driver instance between tests.
+
+COLA Tests shares state through dependency injection. To share an attribute, mark it with the ***@ColaInjectable*** annotation. 
+
+```java
+@Features("LogoutTest")
+public class LogoutTest extends BaseColaTest {
+
+    @ColaInjectable
+    public WebDriver outDriver;
+
+    ...
+    
+    @Given("a user is logged in")
+    @DependsOn(LoginTest.class)
+    public void givenAUserIsLoggedIn() {
+        welcomePage = new WelcomePage(getDriver());
+        welcomePage.isVisible();
+    }
+    
+    ...
+}
+```
+
+See [Working Example](https://github.com/bmsantos/cola-examples/blob/master/java/injectables/src/test/java/com/github/bmsantos/injectables/acceptance/tests/LogoutTest.java).
+
+The above example marks the WebDriver attribute for sharing. The depending tests specified through ***@DependsOn*** can be injected with this WebDriver if the class is marked as a ***@ColaInjected*** class and the target attribute is marked as ***@Inject***.
+
+```java
+@Features("LoginTest")
+@ColaInjected
+public class LoginTest extends BaseColaTest {
+
+    @Inject
+    public WebDriver inDriver;
+
+    ...
+}
+```
+
+See [Working Example](https://github.com/bmsantos/cola-examples/blob/master/java/injectables/src/test/java/com/github/bmsantos/injectables/acceptance/tests/LoginTest.java).
 
 
+Sharing will be done by type, meaning that when injecting the target attribute will be set with the first instance found that matches the receiving type. To share different attributes of the same type, ***@ColaInjectable*** can be named.
+
+```java
+    ...
+    @ColaInjectable("beer_count")
+    public Integer beers;
+
+    @ColaInjectable("spirits_count")
+    public Integer spirits;
+    ...    
+```
+
+And to inject them, simply use the ***@Named*** annotation.
+
+```java
+    ...
+    @Inject @Named("beer_count")
+    private String numberOfBeers;
+
+    @Inject @Named("spirits_count")
+    private String numberOfSpirits;
+    ...
+```
 
 [Simple Test Composition Example](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kotlin-dependson-test/src/test/java/com/github/bmsantos/cola/UpdatePostTest.kt)
 
