@@ -164,7 +164,7 @@ public void givenAnItemPrice(@Assigned("price") final Double itemPrice) {
 
 ###3. Step composition
 
-Step composition allows for **implicit steps** to be called before and/or after the step to be executed. The implicit steps to be invoked can be defined using the @PreSteps and @PostSteps annotations.
+Step composition allows for **implicit steps** to be called before and/or after the step to be executed. The implicit steps to be invoked can be defined using the ***@PreSteps*** and ***@PostSteps*** annotations.
 
 ```java
 ...
