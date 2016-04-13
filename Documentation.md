@@ -75,7 +75,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 ###3. The @Features annotation
 
-The @Features annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin scenarios have been specified.
+The ***@Features*** annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin scenarios have been specified.
 
 **Java**
 ```java
