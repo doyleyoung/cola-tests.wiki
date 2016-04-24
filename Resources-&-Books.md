@@ -15,6 +15,8 @@ This is just a small space to capture resources, books, videos, blogs, events or
 * [Concordion](http://concordion.org/)
 * [behat](http://docs.behat.org/en/v2.5/)
 * [JGiven](https://github.com/TNG/JGiven)
+* [Easyb](http://easyb.org/)
+* [JDave](http://jdave.org/)
 
 ## Living Documentation Applications
 
