@@ -18,6 +18,8 @@ Interested? Have a go with one of the tutorials:
 
 [Java & Instrumentation](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Java-instrumentation%29)
 
+Or jump straight into the [examples](https://github.com/bmsantos/cola-examples)
+
 ## Includes
 * Full Gherkin syntax support
 * [Instrumentation](https://github.com/bmsantos/cola-tests/wiki/COLA-Instrumentation)
