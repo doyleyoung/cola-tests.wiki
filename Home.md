@@ -31,7 +31,7 @@ Or jump straight into the [examples](https://github.com/bmsantos/cola-examples)
 
 <a name="not_required"></a>**(1)** - _Not required if using instrumentation (0.4.0+)_
 
-<a name="not_required"></a>**(2)** - _Obsolete since version 0.3.0_
+<a name="not_required"></a>**(2)** - _Obsolete since version 0.3.0 (no longer required)_
 
 ## Why COLA and not RedBull?
 
