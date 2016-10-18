@@ -12,7 +12,7 @@ Just add COLA Tests to your build environment and you are ready to fly.
 
 Interested? Have a go with one of the tutorials:
 
-[Kotlin, Spring Framework & Mavem plugin](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Kotlin-&-maven-plugin%29)
+[Kotlin, Spring Framework & Maven plugin](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Kotlin-&-maven-plugin%29)
 
 [Java & Selenium](https://github.com/bmsantos/cola-tests/wiki/Tutorial-%28Java-&-Selenium%29)
 
