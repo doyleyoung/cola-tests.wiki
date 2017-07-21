@@ -33,7 +33,7 @@
 
 In COLA Tests user stories can be set in a few different ways.
 
-###1. The **stories** field
+### 1. The **stories** field
 
 By default, [Gherkin features](https://github.com/cucumber/cucumber/wiki/Feature-Introduction) can be defined in your JUnit POJO in a field named **"stories"**.
 
@@ -53,7 +53,7 @@ By default, [Gherkin features](https://github.com/cucumber/cucumber/wiki/Feature
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/ColaTest.java).
 
-###2. The @Feature annotation
+### 2. The @Feature annotation
 
 The ***@Feature*** annotation can be used to annotate Gherkin feature fields.
 
@@ -73,7 +73,7 @@ The ***@Feature*** annotation can be used to annotate Gherkin feature fields.
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/FieldAnnotatedColaTest.java).
 
 
-###3. The @Features annotation
+### 3. The @Features annotation
 
 The ***@Features*** annotation is used to decorate JUnit POJO classes with the name of the file or files where the Gherkin scenarios have been specified.
 
@@ -93,7 +93,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 In Gherkin language, test steps start with one of the following keywords: Given, When, Then, And or But.
 
-###1. Creating test steps
+### 1. Creating test steps
 
 Test steps are mapped to Java methods by means of the **@Given**, **@When** and **@Then** annotations.
 
@@ -148,7 +148,7 @@ And when converted to a COLA Test could look something like this:
 
 Notice that all ```And``` are converted to their previous step keyword when converted to a method. If placed after a ```Given``` step, it will use the **@Given** annotation. If placed after a ```Then``` step, it will use the **@Then** annotation. All ```But``` steps have to use the **@Then** keyword.
 
-###2. Aliases
+### 2. Aliases
 
 Test steps can have multiple alias in order to facilitate code sharing and linguistic integration for different scenarios.
 
@@ -162,7 +162,7 @@ public void givenAnItemPrice(@Assigned("price") final Double itemPrice) {
 }
 ```
 
-###3. Step composition
+### 3. Step composition
 
 Step composition allows for **implicit steps** to be called before and/or after the step to be executed. The implicit steps to be invoked can be defined using the ***@PreSteps*** and ***@PostSteps*** annotations.
 
@@ -229,7 +229,7 @@ See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/
 
 # Regular expressions
 
-###1. Step matching
+### 1. Step matching
 
 COLA Tests step annotations can include regular expressions in order to match against one or more scenario steps.
 
@@ -256,7 +256,7 @@ Could both be handled by the same method by means of a matching regular expressi
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/RegexColaTest.java).
 
-###2. Group extraction
+### 2. Group extraction
 
 Regular expressions groups can also be extracted from the scenario steps and injected in the handling method by means of the **@Group** annotation.
 
@@ -328,7 +328,7 @@ What better way to guarantee application state than a test? After all, a test is
 
 COLA Tests can be composed of any number of COLA Tests and/or plain simple JUnit tests. In addition, ***state*** can be shared between COLA Tests.
 
-####1. Composing tests
+#### 1. Composing tests
 
 A test can depend on another test through the ***@DependsOn*** annotation.
 
@@ -351,7 +351,7 @@ public class ContactsRestTest extends BaseColaTest {
 ...
 ```
 
-####2. Depending on multiple tests
+#### 2. Depending on multiple tests
 
 Multiple test dependencies are defined using the ***@Dependencies*** annotation. Each dependency will be executed in the provided order.
 
@@ -362,7 +362,7 @@ Multiple test dependencies are defined using the ***@Dependencies*** annotation.
     })
 ```
 
-####3. State sharing
+#### 3. State sharing
 
 State sharing helps sharing state between different tests. For example, say you have a tests that performs a login into a web site using Selenium driver. This test can be reused on the logout tests since it ensures that a user is logged in before the logout tests is executed. The problem here is that in order for this arrangement to be possible, it is required to share the Selenium driver instance between tests.
 
@@ -439,7 +439,7 @@ And to inject them, simply use the ***@Named*** annotation.
 
 Tags can be added to either Gherkin **Features** or **Scenarios**. Currently only the tags **@skip** and **@ignore** are processed and handled by COLA Tests. Users can also add tags for easy file grepping or for future execution filter/selection.
 
-###1. Skipping features or scenarios
+### 1. Skipping features or scenarios
 
 Skipped features or scenarios will not be injected in the JUnit POJO and therefore no output or notification will be available in the logs.
 
@@ -474,7 +474,7 @@ Then not executed
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/SkipColaTest.java).
 
-###2. Ignoring features or scenarios
+### 2. Ignoring features or scenarios
 
 Ignored features or scenarios will have test methods injected only so that a ignore notification can be logged for user information.
 
@@ -508,7 +508,7 @@ Then a notification will be logged
 
 See [Working Example](https://github.com/bmsantos/cola-maven-plugin/blob/master/cola-maven-plugin-test/src/test/java/com/github/bmsantos/maven/cola/IgnoreColaTest.java).
 
-###3. Grouping and Packs
+### 3. Grouping and Packs
 
 User defined tags can be used in multiple features and/or scenarios to create groups or, as [Gojko Adzic](http://books.gojko.net/specification-by-example/) puts it, **packs**. These packs can then be singled out for execution or exclusion. This is done through the following JVM properties:
 
@@ -551,7 +551,7 @@ In some cases you might want to report the result of your test straight to an is
 
 COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpose.
 
-###1. Include reports plugin dependency
+### 1. Include reports plugin dependency
 
 ```xml
     <dependency>
@@ -562,7 +562,7 @@ COLA Tests provide the ```cola-tests-reports``` plugin dependency for this purpo
     </dependency>
 ```
 
-###2. Configure properties file
+### 2. Configure properties file
 
 The following is an example setup for COLA Tests reports properties file:
 
@@ -591,7 +591,7 @@ COLA Tests Reports work by replacing template parameters in both report url and/
 
 Custom parameters, such as ```type``` in the above example, can be passed as arguments to the template as shown in the next section.
 
-###3. Introduce it in your Gherkin stories
+### 3. Introduce it in your Gherkin stories
 
 COLA Test Reports can then be added to Feature and/or Scenarios. Reports declared at the Feature level will be applied to all Scenarios. Reports declared at the Scenario level will only be applied to the Scenario itself.
 
