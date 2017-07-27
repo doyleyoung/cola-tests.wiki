@@ -59,7 +59,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
 ...
 ```
 
-###1. Create the business feature
+### 1. Create the business feature
 
 Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, its main use is to test and ensure that customer requirements are satisfied.
 
@@ -83,7 +83,7 @@ When a personalized greeting request is submitted
 Then it will display Hello, Einstein
 ```
 
-###2. Create the COLA Test
+### 2. Create the COLA Test
 
 Because we are doing BDD/TDD, the tests will be created before the application itself. So, lets start by defining the test class and methods.
 
@@ -123,7 +123,7 @@ If everything is setup correctly, your test should execute just fine.
 
 > This class method, package and class name are the defaults used by COLA Tests. If you'd rather use a different package, class name and/or method name, then extra configuration is required for the build plugin (maven or gradle) as well as for the IDEA plugin.
 
-###3. Implement the test
+### 3. Implement the test
 
 This is all pretty but the test does not yet test anything. So, the next step is to actually implement it. Spring JUnit tests are normally executed using a specialized JUnit Runner named **SpringJUnit4ClassRunner**. So, and if you are familiar with Spring testing, your test might end-up looking something like:
 
@@ -168,7 +168,7 @@ At this point you should proceed with the actual implementation of the GreetingC
 
 Once implemented, you should be able to successfully execute and pass the test.
 
-###4. Reuse step handlers
+### 4. Reuse step handlers
 
 COLA Tests can have step parameters injected into the step handling method. This can be done in different ways, but in this case we will use the **@Assigned** annotation and reduce the need for two different **@Then** steps.
 
