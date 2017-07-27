@@ -53,7 +53,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/java/selen
 
 The pom imports (among others) the cola-tests and selenium dependencies and sets the cola-tests javaagent to be used in maven-surefire-plugin.
 
-###1. Create the business feature
+### 1. Create the business feature
 
 Features are business goals normally defined by the customer. They are great for acceptance testing. Gherkin based frameworks, such as COLA Tests and Cucumber are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, its main use is to test and ensure that customer requirements are satisfied.
 
@@ -81,7 +81,7 @@ The above feature makes use of a single __Scenario Outline__. A Feature can incl
 
 In this case we will end up with 4 projections, one test for each beverage entry.
 
-###2. Create the COLA Test
+### 2. Create the COLA Test
 
 Let's start by implement the base structure for the test.
 
@@ -135,7 +135,7 @@ public class GoogleWineSearchTest extends BaseColaTest {
 And you should now be able to execute the test from your IDE as a normal JUnit test.
 Notice the __@IdeEnabler__ annotation. Any method annotated with this annotation will be removed and not executed. It is used to trick the IDE JUnit test runner into believe that there are tests methods to be executed.
 
-###3. Adding the Selenium driver
+### 3. Adding the Selenium driver
 
 Great! We've implemented the COLA Tests mapping. Now we need to introduce the Selenium driver. I've opted to place all Selenium driver functionality in the BaseColaTest class. Overall this gives a much cleaner test code but, if ever desired, it also allows to easily move to a [Page Object](http://martinfowler.com/bliki/PageObject.html) structure. Once you're done with this tutorial, try to rewrite it using Page Objects.
 
@@ -181,7 +181,7 @@ public abstract class BaseColaTest {
 As you might have noticed, for this example, we are using the Firefox Selenium driver. Feel free to try others, but you might need to install a browser specific driver. Or, if you prefer, you might want to have a go with [PhantomJS](http://phantomjs.org/) for a headless browser setup.
 
 
-###4. Test implementation
+### 4. Test implementation
 
 The test strategy is really simple:
 
