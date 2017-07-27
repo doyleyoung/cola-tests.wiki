@@ -38,7 +38,7 @@ File: [pom.xml](https://github.com/bmsantos/cola-examples/blob/master/kotlin/kot
 ...
 ```
 
-###1. Create the business feature
+### 1. Create the business feature
 
 Features are business goals normally defined by the customer. Gherkin based frameworks are mainly used to validate the predefined business features and customer reported bugs. In other words, even though these frameworks can be used to validate the normal unit test, its main use is to test and ensure that customer requirements are satisfied.
 
@@ -56,7 +56,7 @@ Feature: Warp Travel
     Then the Starship will warp
 ```
 
-###2. Create the COLA Test
+### 2. Create the COLA Test
 
 Because we are doing BDD/TDD, the tests will be created before the application itself. So, lets start by defining the test class and methods.
 
@@ -103,7 +103,7 @@ With everything in place, you should now be able to run the test by executing th
 mvn test
 ```
 
-###3. Implement the test
+### 3. Implement the test
 
 With COLA Tests running, it is now time to implement the actual test. For that we will make use of Jglue CDI-Unit JUnit Runner:
 
@@ -143,7 +143,7 @@ public class StarshipTest {
 }
 ```
 
-###4. Implementation
+### 4. Implementation
 
 With the test ready, it is now time to create the missing classes to be tested:
 
